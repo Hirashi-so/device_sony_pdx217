@@ -14,32 +14,29 @@
 # limitations under the License.
 #
 
-# Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
+TARGET_SUPPORTS_OMX_SERVICE := false
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
-# Inherit from device.mk
-$(call inherit-product, $(LOCAL_PATH)/device.mk)
+TARGET_BUILD_GAPPS := true
 
-# Inherit some common Lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+$(call inherit-product, $(LOCAL_PATH)/device.mk)
+$(call inherit-product, vendor/yaap/config/common_full_phone.mk)
 
 IS_PHONE := true
 
-PRODUCT_NAME := lineage_pdx217
+PRODUCT_NAME := yaap_pdx217
 PRODUCT_DEVICE := pdx217
 PRODUCT_MANUFACTURER := Sony
 PRODUCT_BRAND := Sony
-PRODUCT_MODEL := Xperia Pro-I
-
-PRODUCT_SYSTEM_NAME := XQ-BC72
-PRODUCT_SYSTEM_DEVICE := XQ-BC72
+PRODUCT_MODEL := Xperia PRO-I
 
 PRODUCT_GMS_CLIENTID_BASE := android-sonymobile
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    TARGET_DEVICE=$(PRODUCT_SYSTEM_DEVICE) \
-    TARGET_PRODUCT=$(PRODUCT_SYSTEM_NAME) \
-    PRIVATE_BUILD_DESC="XQ-BE72-user 13 61.2.F.0.256 061002F000025603291599567 release-keys"
-
-BUILD_FINGERPRINT := Sony/XQ-BE72/XQ-BE72:13/61.2.F.0.256/061002F000025603291599567:user/release-keys
+    BuildDesc="XQ-BE72-user 13 61.2.F.0.256 061002F000025603291599567 release-keys" \
+    BuildFingerprint=Sony/XQ-BE72/XQ-BE72:13/61.2.F.0.256/061002F000025603291599567:user/release-keys \
+    DeviceName=XQ-BE72 \
+    DeviceProduct=XQ-BE72 \
+    SystemDevice=XQ-BE72 \
+    SystemName=XQ-BE72

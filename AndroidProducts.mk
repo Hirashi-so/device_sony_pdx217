@@ -15,9 +15,6 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_pdx217.mk
+    $(LOCAL_DIR)/yaap_pdx217.mk
 
-COMMON_LUNCH_CHOICES := \
-    lineage_pdx217-user \
-    lineage_pdx217-userdebug \
-    lineage_pdx217-eng
+COMMON_LUNCH_CHOICES := yaap_pdx217-userdebug

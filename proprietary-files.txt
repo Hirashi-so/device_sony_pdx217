@@ -486,3 +486,6 @@ vendor/etc/wifi/bdwlan.elf
 # Wifi firmware
 vendor/etc/wifi/bdwlan.e47
 vendor/etc/wifi/bdwlan.e48
+
+# Thermal engine
+oem/etc/thermal-engine.conf:vendor/etc/thermal-engine.conf

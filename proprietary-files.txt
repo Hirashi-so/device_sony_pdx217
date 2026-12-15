@@ -68,21 +68,10 @@ vendor/camera/BERNER_FW_DATA_5_0x16740050.dat
 vendor/camera/BERNER_FW_DATA_5_0x16742000.dat
 vendor/camera/BERNER_FW_DATA_5_0x1674d600.dat
 vendor/camera/berner_ois_correction_coefficient.dat
-vendor/camera/bokeh_comp.dat
-vendor/camera/camxoverridesettings.txt
-vendor/camera/color_ctrl.dat
 vendor/camera/data.zip
-vendor/camera/dataflow.dat
 vendor/camera/default.dat
-vendor/camera/depth_comp.dat
 vendor/camera/depth.dat
 vendor/camera/display_ctrl.dat
-vendor/camera/exposure_ctrl_diagram_z.dat
-vendor/camera/exposure_ctrl_diagram.dat
-vendor/camera/exposure_ctrl.dat
-vendor/camera/eye_stabilizer.dat
-vendor/camera/face_detector_soda.dat
-vendor/camera/face_detector.dat
 vendor/camera/file_animal_eye_detector.dat
 vendor/camera/file_autowhitebalance.dat
 vendor/camera/file_face_detector.dat
@@ -113,37 +102,7 @@ vendor/camera/file_zunda_21.dat
 vendor/camera/file_zunda_22.dat
 vendor/camera/file_zunda_23.dat
 vendor/camera/flash.dat
-vendor/camera/flicker_detector.dat
-vendor/camera/food_comp_yummy.dat
-vendor/camera/food_detector.dat
-vendor/camera/hal_ctrl_ife_lsc40.dat
-vendor/camera/hal_ctrl_ipe_ica.dat
-vendor/camera/hal_ctrl.dat
-vendor/camera/hdr_comp.dat
-vendor/camera/idt_ctrl.dat
-vendor/camera/image_conv_cheesescone.dat
-vendor/camera/image_conv_marble.dat
-vendor/camera/image_conv_raisin.dat
-vendor/camera/image_conv_zunda.dat
-vendor/camera/image_conv.dat
-vendor/camera/lens_ctrl_common.dat
-vendor/camera/lens_ctrl.dat
-vendor/camera/leo_mxc.dat
-vendor/camera/leo_mxcm.dat
-vendor/camera/leo_nr.dat
-vendor/camera/leo_srsw.dat
-vendor/camera/main_subject_detector.dat
-vendor/camera/motion_detector_sumomo.dat
-vendor/camera/motion_detector.dat
-vendor/camera/motion_estimation.dat
-vendor/camera/object_detector.dat
-vendor/camera/object_tracker.dat
 vendor/camera/optical_axis.dat
-vendor/camera/optical_zoom.dat
-vendor/camera/prc_image_conv.dat
-vendor/camera/raw_conv_parisbrest.dat
-vendor/camera/raw_proc_platform.dat
-vendor/camera/scene_detector.dat
 vendor/camera/SEM12BS8/bokeh_comp.dat
 vendor/camera/SEM12BS8/color_ctrl.dat
 vendor/camera/SEM12BS8/dataflow.dat
@@ -153,7 +112,6 @@ vendor/camera/SEM12BS8/exposure_ctrl.dat
 vendor/camera/SEM12BS8/eye_stabilizer.dat
 vendor/camera/SEM12BS8/face_detector_soda.dat
 vendor/camera/SEM12BS8/face_detector.dat
-vendor/camera/SEM12BS8/file.txt
 vendor/camera/SEM12BS8/flicker_detector.dat
 vendor/camera/SEM12BS8/food_comp_yummy.dat
 vendor/camera/SEM12BS8/food_detector.dat
@@ -188,7 +146,6 @@ vendor/camera/SEM12BS9/exposure_ctrl.dat
 vendor/camera/SEM12BS9/eye_stabilizer.dat
 vendor/camera/SEM12BS9/face_detector_soda.dat
 vendor/camera/SEM12BS9/face_detector.dat
-vendor/camera/SEM12BS9/file.txt
 vendor/camera/SEM12BS9/flicker_detector.dat
 vendor/camera/SEM12BS9/food_comp_yummy.dat
 vendor/camera/SEM12BS9/food_detector.dat
@@ -223,7 +180,6 @@ vendor/camera/SIP12BG0/exposure_ctrl.dat
 vendor/camera/SIP12BG0/eye_stabilizer.dat
 vendor/camera/SIP12BG0/face_detector_soda.dat
 vendor/camera/SIP12BG0/face_detector.dat
-vendor/camera/SIP12BG0/file.txt
 vendor/camera/SIP12BG0/flicker_detector.dat
 vendor/camera/SIP12BG0/food_comp_yummy.dat
 vendor/camera/SIP12BG0/food_detector.dat
@@ -265,7 +221,6 @@ vendor/camera/SUN08BS0/exposure_ctrl.dat
 vendor/camera/SUN08BS0/eye_stabilizer.dat
 vendor/camera/SUN08BS0/face_detector_soda.dat
 vendor/camera/SUN08BS0/face_detector.dat
-vendor/camera/SUN08BS0/file.txt
 vendor/camera/SUN08BS0/flicker_detector.dat
 vendor/camera/SUN08BS0/food_comp_yummy.dat
 vendor/camera/SUN08BS0/food_detector.dat
@@ -489,3 +444,10 @@ vendor/etc/wifi/bdwlan.e48
 
 # Thermal engine
 oem/etc/thermal-engine.conf:vendor/etc/thermal-engine.conf
+
+# Stock camera data and sensor configuration
+vendor/etc/camera/camxoverridesettings.txt
+vendor/lib64/camera/com.sony.sensormodule.icarus_imx316.bin
+vendor/lib64/camera/com.sony.sensormodule.nieder_imx363.bin
+vendor/lib64/camera/com.sony.tuned.icarus_imx316.bin
+vendor/lib64/camera/com.sony.tuned.nieder_imx363.bin

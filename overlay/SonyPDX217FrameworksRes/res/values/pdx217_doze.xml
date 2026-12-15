@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Keep the default doze brightness within the panel's low AOD range. -->
+    <item name="config_screenBrightnessDozeFloat"
+          format="float"
+          type="dimen">0.012</item>
+</resources>

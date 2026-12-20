@@ -57,3 +57,6 @@ PRODUCT_SOONG_NAMESPACES += \
 
 # Inherit from vendor blobs
 $(call inherit-product, vendor/sony/pdx217/pdx217-vendor.mk)
+
+# Sony camera applications
+$(call inherit-product, device/sony/pdx217/camera/camera.mk)

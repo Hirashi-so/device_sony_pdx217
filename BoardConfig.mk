@@ -42,3 +42,6 @@ TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
 # inherit from the proprietary version
 -include vendor/sony/pdx217/BoardConfigVendor.mk
+
+
+BOARD_VENDOR_SEPOLICY_DIRS += device/sony/pdx217/camera/compat/sepolicy

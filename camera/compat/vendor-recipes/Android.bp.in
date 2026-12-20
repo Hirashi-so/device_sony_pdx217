@@ -1,0 +1,89 @@
+android_app_certificate {
+    name: "Pdx217SonyCameraCertificate",
+    certificate: "certs/pdx217-camera",
+}
+
+android_app_import {
+    name: "Pdx217SonyPhotoPro",
+    apk: "Pdx217SonyPhotoPro.compat.apk",
+    product_specific: true,
+    privileged: true,
+    certificate: ":Pdx217SonyCameraCertificate",
+    enforce_uses_libs: false,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "Pdx217SonyCinemaPro",
+    apk: "Pdx217SonyCinemaPro.apk",
+    product_specific: true,
+    privileged: false,
+    certificate: ":Pdx217SonyCameraCertificate",
+    enforce_uses_libs: false,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "Pdx217SonyVideoPro",
+    apk: "Pdx217SonyVideoPro.apk",
+    product_specific: true,
+    privileged: false,
+    certificate: ":Pdx217SonyCameraCertificate",
+    enforce_uses_libs: false,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "Pdx217SonyCamera",
+    overrides: ["Aperture"],
+    apk: "Pdx217SonyCamera.compat.apk",
+    product_specific: true,
+    privileged: true,
+    certificate: ":Pdx217SonyCameraCertificate",
+    enforce_uses_libs: false,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "Pdx217SonyCameraCommon",
+    apk: "Pdx217SonyCameraCommon.apk",
+    product_specific: true,
+    privileged: true,
+    certificate: ":Pdx217SonyCameraCertificate",
+    enforce_uses_libs: false,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "Pdx217SonyCameraCommonPermission",
+    apk: "Pdx217SonyCameraCommonPermission.apk",
+    product_specific: true,
+    privileged: false,
+    certificate: ":Pdx217SonyCameraCertificate",
+    enforce_uses_libs: false,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "Pdx217SonyCameraAddonPermission",
+    apk: "Pdx217SonyCameraAddonPermission.apk",
+    product_specific: true,
+    privileged: false,
+    certificate: ":Pdx217SonyCameraCertificate",
+    enforce_uses_libs: false,
+    dex_preopt: {
+        enabled: false,
+    },
+}

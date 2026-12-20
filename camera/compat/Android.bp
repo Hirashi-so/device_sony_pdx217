@@ -1,0 +1,148 @@
+cc_library_shared {
+    name: "libpdx217_camera_compat",
+    vendor: true,
+    compile_multilib: "64",
+
+    srcs: ["CameraProvider.cpp"],
+    required: ["libpdx217_camera_aidl_bridge"],
+
+    include_dirs: [
+        "system/media/camera/include",
+        "system/media/private/camera/include",
+    ],
+    static_libs: ["libpdx217_camera_metadata_private"],
+    ldflags: ["-Wl,--exclude-libs,ALL"],
+    shared_libs: [
+        "android.hardware.camera.device@3.5",
+        "android.hardware.camera.device@3.4",
+        "android.hardware.camera.device@3.2",
+        "libdl",
+        "liblog",
+        "libutils",
+        "libhidlbase",
+        "android.hardware.camera.common@1.0",
+        "android.hardware.camera.provider@2.4",
+        "android.hardware.camera.provider@2.5",
+        "android.hardware.camera.provider@2.6",
+    ],
+}
+
+
+
+cc_library_shared {
+    name: "libpdx217_camera_aidl_bridge",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: ["AidlBridge.cpp", "Tp10Converter.cpp", "HdrRuntimeProbe.cpp"],
+    vintf_fragments: ["manifest.pdx217-camera-aidl.xml"],
+    include_dirs: [
+        "system/media/camera/include",
+        "system/media/private/camera/include",
+    ],
+    static_libs: ["libpdx217_camera_metadata_private"],
+    ldflags: ["-Wl,--exclude-libs,ALL"],
+    shared_libs: [
+        "android.hardware.graphics.common@1.2",
+        "android.hardware.graphics.mapper@4.0",
+        "android.hardware.graphics.allocator@4.0",
+        "libultrahdr",
+        "libjpegencoder",
+        "libjpegdecoder",
+        "libjpeg",
+        "libnativewindow",
+        "libdl",
+        "android.hardware.camera.provider@2.4",
+        "android.hardware.camera.provider@2.5",
+        "android.hardware.camera.provider@2.6",
+        "android.hardware.camera.device@3.2",
+        "android.hardware.camera.device@3.3",
+        "android.hardware.camera.device@3.4",
+        "android.hardware.camera.device@3.5",
+        "android.hardware.camera.common@1.0",
+        "android.hardware.camera.provider-V1-ndk",
+        "android.hardware.camera.device-V1-ndk",
+        "android.hardware.camera.common-V1-ndk",
+        "android.hardware.camera.metadata-V1-ndk",
+        "android.hardware.graphics.common-V7-ndk",
+        "android.hardware.common-V2-ndk",
+        "android.hardware.common.fmq-V1-ndk",
+        "libbinder_ndk",
+        "libcutils",
+        "libfmq",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+    ],
+}
+
+cc_library_static {
+    name: "libpdx217_camera_metadata_private",
+    vendor: true,
+    compile_multilib: "64",
+
+    srcs: ["MetadataBackend.c"],
+
+    include_dirs: [
+        "system/media/camera/src",
+        "system/media/camera/include",
+        "system/media/private/camera/include",
+    ],
+
+    header_libs: ["libcutils_headers"],
+    export_header_lib_headers: ["libcutils_headers"],
+    shared_libs: ["liblog"],
+
+    cflags: [
+        "-fvisibility=hidden",
+    ],
+
+    c_std: "c11",
+}
+
+cc_binary {
+    name: "pdx217_hlg_probe",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: ["HlgProbe.cpp"],
+    include_dirs: [
+        "system/media/camera/include",
+        "system/media/private/camera/include",
+    ],
+    static_libs: ["libpdx217_camera_metadata_private"],
+    ldflags: ["-Wl,--exclude-libs,ALL"],
+    shared_libs: [
+        "android.hardware.graphics.common@1.2",
+        "android.hardware.graphics.mapper@4.0",
+        "android.hardware.graphics.allocator@4.0",
+        "libhidlbase",
+        "android.hardware.camera.provider-V1-ndk",
+        "android.hardware.camera.device-V1-ndk",
+        "android.hardware.camera.common-V1-ndk",
+        "android.hardware.camera.metadata-V1-ndk",
+        "android.hardware.graphics.common-V7-ndk",
+        "android.hardware.common-V2-ndk",
+        "android.hardware.common.fmq-V1-ndk",
+        "libbinder_ndk",
+        "libcutils",
+        "libfmq",
+        "liblog",
+        "libnativewindow",
+        "libutils",
+    ],
+}
+
+android_app {
+    name: "Pdx217HlgRecordTest",
+    manifest: "hlg_record_test/AndroidManifest.xml",
+    srcs: ["hlg_record_test/src/**/*.java"],
+    sdk_version: "current",
+    min_sdk_version: "33",
+}
+
+android_app {
+    name: "Pdx217JpegRTest",
+    manifest: "jpegr_test/AndroidManifest.xml",
+    srcs: ["jpegr_test/src/**/*.java"],
+    sdk_version: "current",
+    min_sdk_version: "34",
+}

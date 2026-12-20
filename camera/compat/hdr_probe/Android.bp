@@ -1,0 +1,15 @@
+cc_binary {
+    name: "pdx217_hdr_probe",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: ["HdrProbe.cpp"],
+    shared_libs: ["libdl"],
+}
+
+cc_binary {
+    name: "pdx217_tp10_probe",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: ["Tp10OpenClProbe.cpp"],
+    shared_libs: ["libdl"],
+}

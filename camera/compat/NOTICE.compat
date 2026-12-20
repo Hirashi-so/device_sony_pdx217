@@ -1,0 +1,18 @@
+PDX217 camera compatibility layer
+
+LegacyZoomAdapter.h:
+  Portions adapted from Android Open Source Project
+  frameworks/av/services/camera/libcameraservice/device3/ZoomRatioMapper.cpp
+  Copyright (C) 2019 The Android Open Source Project
+  Licensed under Apache License, Version 2.0 (see LICENSE.apache-2.0).
+  Changes: standalone metadata adaptation for the PDX217 HIDL backend;
+  application of transforms only on the legacy route, removal of the
+  unsupported standard request key, and reconstruction from native results.
+
+tests/LegacyZoomAdapterTest.cpp:
+  SPDX-License-Identifier: Apache-2.0
+
+These notices apply to the identified compatibility source files.
+They do not change the existing device tree's licensing or license any
+Sony/Qualcomm proprietary binary, calibration, firmware or application.
+Those components retain their original respective rights and terms.

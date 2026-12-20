@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="title">카메라 버튼</string>
+    <string name="summary">카메라 실행 및 앱 선택</string>
+    <string name="enable">셔터 버튼으로 실행</string>
+    <string name="enable_summary">화면이 꺼져 있을 때도 셔터 버튼을 길게 눌러 카메라를 실행할 수 있습니다.</string>
+    <string name="target">실행할 카메라 앱</string>
+    <string name="photopro">Photography Pro (V)</string>
+    <string name="camera">카메라 (VIII)</string>
+    <string name="write_failed">설정을 저장하지 못했습니다.</string>
+</resources>

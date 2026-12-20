@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+java_library {
+    name: "Pdx217CameraKeyHandler",
+    srcs: ["src/**/*.java"],
+    installable: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}

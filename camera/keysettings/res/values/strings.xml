@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="title">Camera shutter button</string>
+    <string name="summary">Launch and choose the camera app</string>
+    <string name="enable">Launch with shutter button</string>
+    <string name="enable_summary">Press and hold the shutter button to open the camera, even when the screen is off.</string>
+    <string name="target">Camera app</string>
+    <string name="photopro">Photography Pro (V)</string>
+    <string name="camera">Camera (VIII)</string>
+    <string name="write_failed">Could not save the setting</string>
+</resources>

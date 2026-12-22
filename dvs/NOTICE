@@ -1,0 +1,5 @@
+PDX217 DVS compatibility code — Apache License, Version 2.0.
+The Qualcomm audio HAL integration retains the existing source license headers.
+Sony Mobile's MediaVibration application, Cirrus Logic firmware and device-specific
+coefficient files remain the property of their respective rights holders.
+The compatibility code does not contain Sony or Cirrus DSP executable code.

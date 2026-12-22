@@ -1,0 +1,25 @@
+# Keep the donor daemon separate from the primary audio HAL.
+type pdx217_viii_effect, domain;
+type pdx217_viii_effect_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(pdx217_viii_effect)
+hal_server_domain(pdx217_viii_effect, hal_audio)
+binder_use(pdx217_viii_effect)
+
+type pdx217_dms, domain;
+type pdx217_dms_exec, exec_type, vendor_file_type, file_type;
+type pdx217_dms_data_file, file_type, data_file_type;
+type hal_pdx217_dms_service, hal_service_type, service_manager_type;
+hal_attribute(pdx217_dms)
+init_daemon_domain(pdx217_dms)
+hal_server_domain(pdx217_dms, hal_pdx217_dms)
+binder_use(pdx217_dms)
+hal_attribute_service(hal_pdx217_dms, hal_pdx217_dms_service)
+hal_client_domain(pdx217_viii_effect, hal_pdx217_dms)
+hal_client_domain(priv_app, hal_pdx217_dms)
+binder_call(hal_pdx217_dms_client, hal_pdx217_dms_server)
+binder_call(hal_pdx217_dms_server, hal_pdx217_dms_client)
+r_dir_file(pdx217_dms, vendor_configs_file)
+allow pdx217_dms pdx217_dms_data_file:dir create_dir_perms;
+allow pdx217_dms pdx217_dms_data_file:file create_file_perms;
+allow pdx217_viii_effect pdx217_dms_data_file:dir create_dir_perms;
+allow pdx217_viii_effect pdx217_dms_data_file:file create_file_perms;

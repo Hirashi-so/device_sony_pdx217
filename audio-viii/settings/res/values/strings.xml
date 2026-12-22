@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="title">Sound Quality</string>
+    <string name="summary">Elevate your sound quality with the Dolby Sound EQ for a remarkable and immersive audio playback experience</string>
+    <string name="playback">Playback quality</string>
+    <string name="playback_summary">Sound presets and supported audio effects</string>
+    <string name="dolby">Dolby Sound</string>
+    <string name="recording_unsupported">Wind noise reduction is not available in the current audio HAL</string>
+    <string name="wind">Intelligent Wind Filter</string>
+    <string name="unavailable">This setting is currently unavailable</string>
+    <string name="sound_quality">Sound Quality</string>
+    <string name="dolby_summary">Adjust Dolby Sound settings to experience immersive, multidimensional sound that envelops you, bringing movies, music, and games to life</string>
+    <string name="wind_summary">Removes noises from wind hitting the microphone when recording.\nUsing sound separation technology, you can remove noise without loss of quality (Only available when recording with the internal microphone)</string>
+    <string name="sound_quality_info">While playing audio content with sound enhancements, the content\'s information will take precedence over the settings on this screen.\nHigh resolution content can also be played properly when sound enhancements are turned off.</string>
+</resources>

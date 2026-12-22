@@ -1,0 +1,13 @@
+PDX217 DVS settings UI
+
+Based on the Apache-2.0 XperiaHaptics preference implementation:
+https://github.com/realahnet/hardware_sony/blob/40f919d0b226263f500a410593b243255765f151/XperiaModules/XperiaHaptics/src/com/xperia/settings/haptics/MediaVibrationSettingsFragment.kt
+Copyright (c) 2025 Alcatraz323 <alcatraz32323@gmail.com>
+Copyright (C) 2025 The LineageOS Project
+
+The UI is adapted to PDX217's existing Settings.System keys and IV delay
+parameter. No XperiaHaptics runtime, vibrator HAL, volume listener, audio
+algorithm or donor hardware configuration is imported.
+
+Licensed under the Apache License, Version 2.0.
+https://www.apache.org/licenses/LICENSE-2.0

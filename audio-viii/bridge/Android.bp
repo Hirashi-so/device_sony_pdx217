@@ -1,0 +1,119 @@
+// SPDX-License-Identifier: Apache-2.0
+package {
+    default_applicable_licenses: ["pdx217_viii_audio_bridge_license"],
+}
+
+cc_library_shared {
+    name: "Pdx217ViiiAudioHal",
+    stem: "libaudiohal",
+    system_ext_specific: true,
+    compile_multilib: "64",
+    relative_install_path: "pdx217-viii-audio",
+    srcs: [
+        "FactoryHal.cpp",
+        "DevicesFactoryHalInterface.cpp",
+        "EffectsFactoryHalInterface.cpp",
+        "HybridEffects.cpp",
+        "Pdx217AudioCompat.cpp",
+    ],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    shared_libs: [
+        "audioclient-types-aidl-cpp",
+        "libaudiofoundation",
+        "libbinder_ndk",
+        "libdl",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+    ],
+    header_libs: [
+        "libaudiohal_headers",
+        "libbase_headers",
+        "liberror_headers",
+        "libmediautils_headers",
+    ],
+}
+
+cc_library_shared {
+    name: "Pdx217ViiiAudioClient",
+    stem: "libpdx217_viii_audio_client",
+    system_ext_specific: true,
+    relative_install_path: "pdx217-viii-audio",
+    compile_multilib: "64",
+    defaults: ["libaudiohal_aidl_default", "libaudiohal_default"],
+    srcs: [
+        ":audio_effect_hal_aidl_src_files",
+        "AidlUtils.cpp",
+        "Client.cpp",
+        "Pdx217DapRouteClient.cpp",
+    ],
+    include_dirs: ["frameworks/av/media/libaudiohal/impl"],
+}
+
+cc_binary {
+    name: "Pdx217ViiiEffectWorker",
+    stem: "pdx217-viii-effect-worker",
+    vendor: true,
+    relative_install_path: "hw",
+    compile_multilib: "64",
+    srcs: ["Worker.cpp"],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    shared_libs: [
+        "android.hardware.audio.effect-V3-ndk",
+        "android.hardware.audio.common-V4-ndk",
+        "android.media.audio.common.types-V4-ndk",
+        "libbase",
+        "libbinder_ndk",
+        "libdl",
+        "liblog",
+    ],
+    init_rc: ["worker.rc"],
+    vintf_fragments: ["worker.xml"],
+}
+
+license {
+    name: "pdx217_viii_audio_bridge_license",
+    visibility: ["//visibility:public"],
+    license_kinds: ["SPDX-license-identifier-Apache-2.0"],
+    license_text: ["NOTICE"],
+}
+
+// Load through AudioPolicyService's existing custom manager factory.
+cc_library_shared {
+    name: "Pdx217ViiiPolicyRoute",
+    stem: "libaudiopolicymanagercustom",
+    system_ext_specific: true,
+    relative_install_path: "pdx217-viii-audio",
+    compile_multilib: "64",
+    srcs: ["Pdx217PolicyRoute.cpp"],
+    defaults: ["latest_android_media_audio_common_types_cpp_shared"],
+    cflags: ["-Wall", "-Wextra", "-Werror", "-fvisibility=hidden"],
+    shared_libs: [
+        "Pdx217ViiiAudioClient",
+        "libaudiopolicymanagerdefault",
+        "libaudiopolicycomponents",
+        "libaudiopolicy",
+        "libaudiofoundation",
+        "libaudioclient",
+        "libaudioclient_aidl_conversion",
+        "audioclient-types-aidl-cpp",
+        "audiopolicy-aidl-cpp",
+        "audiopolicy-types-aidl-cpp",
+        "libbase",
+        "libbinder",
+        "libcutils",
+        "liblog",
+        "libmedia",
+        "libmedia_helper",
+        "libutils",
+        "libxml2",
+    ],
+    header_libs: [
+        "libaudiopolicycommon",
+        "libaudiopolicyengine_interface_headers",
+        "libaudiopolicymanager_interface_headers",
+        "libaudioutils_headers",
+        "libmedia_headers",
+        "libmediametrics_headers",
+    ],
+}

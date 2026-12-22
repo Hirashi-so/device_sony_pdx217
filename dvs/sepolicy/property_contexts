@@ -1,0 +1,2 @@
+persist.vendor.pdx217.dvs.bt_delay u:object_r:vendor_pdx217_dvs_delay_prop:s0 exact int
+persist.vendor.pdx217.dvs.sync_delay u:object_r:vendor_pdx217_dvs_delay_prop:s0 exact int

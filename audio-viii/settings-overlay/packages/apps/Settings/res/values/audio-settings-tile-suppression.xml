@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string-array name="config_suppress_injected_tile_keys">
+        <item>audio_recording_setting</item>
+        <item>audio_playback_setting</item>
+        <item>audiosettings</item>
+        <item>dolbyaudiosettings</item>
+    </string-array>
+</resources>

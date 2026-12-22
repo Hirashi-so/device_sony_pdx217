@@ -1,0 +1,2 @@
+android.hardware.audio.effect.IFactory/pdx217_viii u:object_r:hal_audio_service:s0
+vendor.dolby.dms.IDms/default u:object_r:hal_pdx217_dms_service:s0

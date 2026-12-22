@@ -1,0 +1,6 @@
+service vendor.pdx217-viii-effect /vendor/bin/hw/pdx217-viii-effect-worker
+    class hal
+    user audioserver
+    group audio media
+    setenv LD_LIBRARY_PATH /vendor/lib64/pdx217-viii-audio
+    interface aidl android.hardware.audio.effect.IFactory/pdx217_viii

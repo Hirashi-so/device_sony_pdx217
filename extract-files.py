@@ -10,6 +10,7 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
+    'device/sony/pdx217',
     'vendor/sony/sm8350-common',
     'hardware/qcom-caf/sm8350',
     'hardware/qcom-caf/wlan',

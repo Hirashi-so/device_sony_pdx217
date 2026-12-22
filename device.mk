@@ -60,3 +60,8 @@ $(call inherit-product, vendor/sony/pdx217/pdx217-vendor.mk)
 
 # Sony camera applications
 $(call inherit-product, device/sony/pdx217/camera/camera.mk)
+
+# Dynamic vibration
+$(call inherit-product, device/sony/pdx217/dvs/dvs.mk)
+
+$(call inherit-product, device/sony/pdx217/audio-viii/audio-viii.mk)

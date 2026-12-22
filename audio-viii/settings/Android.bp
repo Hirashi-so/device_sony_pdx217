@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: Apache-2.0
+android_app {
+    name: "Pdx217ViiiAudioSettings",
+    srcs: ["src/**/*.java"],
+    resource_dirs: ["res"],
+    platform_apis: true,
+    certificate: "platform",
+    privileged: true,
+    libs: ["org.pdx217.dvs.audio"],
+    uses_libs: ["org.pdx217.dvs.audio"],
+    system_ext_specific: true,
+    use_resource_processor: true,
+    static_libs: [
+        "SettingsLibCollapsingToolbarBaseActivity",
+        "SettingsLibSettingsTheme",
+        "SettingsLibMainSwitchPreference",
+        "SettingsLibFooterPreference",
+        "androidx.appcompat_appcompat",
+        "androidx.preference_preference",
+    ],
+}

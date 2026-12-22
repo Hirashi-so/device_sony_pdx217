@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="pdx_dvs_title">다이나믹 바이브레이션</string>
+    <string name="pdx_dvs_summary">미디어 재생에 맞춰 진동을 제공합니다</string>
+    <string name="pdx_dvs_enable">다이나믹 바이브레이션 사용</string>
+    <string name="pdx_dvs_intensity">진동 세기</string>
+    <string name="pdx_dvs_sync">동기화</string>
+    <string name="pdx_dvs_help_title">사용 방법</string>
+    <string name="pdx_dvs_help">각 미디어 앱에서 다이나믹 바이브레이션 효과를 조정할 수 있습니다.\n앱을 실행하고 원하는 콘텐츠를 재생한 다음 빠른 설정 패널을 내려 타일을 탭하고 효과를 선택하세요.\n슬라이더를 왼쪽으로 움직이면 진동이 빨라지고 오른쪽으로 움직이면 진동이 늦어집니다.\n\n설정 또는 빠른 설정 타일에서 다이나믹 바이브레이션을 켜면 이 기능을 사용할 수 있습니다.</string>
+    <string name="pdx_dvs_write_failed">설정을 변경할 수 없습니다</string>
+    <string name="pdx_dvs_off">끄기</string>
+    <string name="pdx_dvs_tile_level">세기 %1$d</string>
+    <string name="pdx_dvs_bt_delay">블루투스 지연 시간</string>
+    <string name="pdx_dvs_bt_summary">블루투스 전용 · 밀리초</string>
+</resources>

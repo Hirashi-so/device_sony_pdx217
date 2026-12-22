@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+  <privapp-permissions package="jp.co.sony.mc.providers.audiomode">
+    <permission name="android.permission.INTERACT_ACROSS_USERS" />
+  </privapp-permissions>
+</permissions>

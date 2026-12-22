@@ -45,3 +45,9 @@ TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
 
 BOARD_VENDOR_SEPOLICY_DIRS += device/sony/pdx217/camera/compat/sepolicy
+
+# Device-scoped DVS integration
+PDX217_DVS_HEADER_DIR := $(DEVICE_PATH)/dvs/hal
+BOARD_VENDOR_SEPOLICY_DIRS += device/sony/pdx217/dvs/sepolicy
+
+include device/sony/pdx217/audio-viii/BoardConfigAudio.mk

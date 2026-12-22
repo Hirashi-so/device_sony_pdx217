@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="pdx_dvs_title">Dynamic Vibration</string>
+    <string name="pdx_dvs_summary">Vibration synchronized with media playback</string>
+    <string name="pdx_dvs_enable">Use Dynamic Vibration</string>
+    <string name="pdx_dvs_intensity">Intensity Level</string>
+    <string name="pdx_dvs_sync">Synchronisation</string>
+    <string name="pdx_dvs_help_title">How to Use</string>
+    <string name="pdx_dvs_help">You can adjust the Dynamic Vibration effect for each media app.\nStart an app and play the content of your choice, then swipe down the Quick Settings panel, tap on the tile and select an effect.\nPutting the slider to the left will make the device vibrate earlier while putting it to the right will delay the vibrations.\n\nThis feature is available while Dynamic Vibration is turned on in Settings or via the Quick Settings tile.</string>
+    <string name="pdx_dvs_write_failed">Unable to change this setting</string>
+    <string name="pdx_dvs_off">Off</string>
+    <string name="pdx_dvs_tile_level">Intensity %1$d</string>
+    <string name="pdx_dvs_bt_delay">Bluetooth delay</string>
+    <string name="pdx_dvs_bt_summary">Bluetooth only · milliseconds</string>
+</resources>

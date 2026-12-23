@@ -3,17 +3,26 @@
 #define LOG_TAG "Pdx217DapPolicy"
 #include <AudioPolicyManager.h>
 #include <AudioPolicyConfig.h>
+#include <cstddef>
+#include <cstdint>
+#include <functional>
 #include <memory>
+#include <vector>
 #include <utility>
 #include <utils/Log.h>
 
-extern "C" void pdx217NotifyDapRoute(int32_t source, int32_t destination);
+extern "C" void pdx217UpdateDapActivity(const int32_t* outputs, const int8_t* bypass,
+                                        size_t count, int32_t source, int32_t destination);
 
 namespace android {
 namespace {
 class Pdx217PolicyClient final : public AudioPolicyClientInterface {
 public:
     explicit Pdx217PolicyClient(AudioPolicyClientInterface* client) : mClient(client) {}
+
+    void setActivityPublisher(std::function<void(int32_t, int32_t)> publisher) {
+        mPublish = std::move(publisher);
+    }
 
     status_t getAudioPolicyConfig(media::AudioPolicyConfig *config) override {
         return mClient->getAudioPolicyConfig(config);
@@ -71,7 +80,7 @@ public:
         const status_t result = mClient->moveEffects(session, srcOutput, dstOutput);
         if (result == OK && session == AUDIO_SESSION_OUTPUT_MIX
                 && dstOutput > 0 && srcOutput != dstOutput) {
-            pdx217NotifyDapRoute(srcOutput, dstOutput);
+            if (mPublish) mPublish(srcOutput, dstOutput);
         }
         return result;
     }
@@ -113,7 +122,8 @@ public:
     }
 
     void onRoutingUpdated() override {
-        return mClient->onRoutingUpdated();
+        mClient->onRoutingUpdated();
+        if (mPublish) mPublish(0, 0);
     }
 
     void onVolumeRangeInitRequest() override {
@@ -166,6 +176,54 @@ public:
 
 private:
     AudioPolicyClientInterface* const mClient;
+    std::function<void(int32_t, int32_t)> mPublish;
+};
+
+// Use the existing policy track lifecycle instead of guessing activity from PCM.
+class Pdx217AudioPolicyManager final : public AudioPolicyManager {
+public:
+    using AudioPolicyManager::AudioPolicyManager;
+
+    status_t startOutput(audio_port_handle_t portId, float* volume, bool* muted) override {
+        const auto status = AudioPolicyManager::startOutput(portId, volume, muted);
+        publishActivity();
+        return status;
+    }
+
+    status_t stopOutput(audio_port_handle_t portId) override {
+        const auto status = AudioPolicyManager::stopOutput(portId);
+        publishActivity();
+        return status;
+    }
+
+    bool releaseOutput(audio_port_handle_t portId) override {
+        const auto result = AudioPolicyManager::releaseOutput(portId);
+        publishActivity();
+        return result;
+    }
+
+    void publishActivity(int32_t source = 0, int32_t destination = 0) const {
+        std::vector<int32_t> handles;
+        std::vector<int8_t> bypass;
+        const auto& outputs = getOutputs();
+        for (size_t i = 0; i < outputs.size(); ++i) {
+            const auto output = outputs.valueAt(i);
+            if (!output || output->mIoHandle <= 0) continue;
+            bool media = false;
+            bool nonMedia = false;
+            for (const auto& client : output->getActiveClients()) {
+                if (!client) continue;
+                const auto stream = client->stream();
+                if (stream == AUDIO_STREAM_MUSIC) media = true;
+                else if (stream >= AUDIO_STREAM_VOICE_CALL && stream < AUDIO_STREAM_CNT) {
+                    nonMedia = true;
+                }
+            }
+            handles.push_back(output->mIoHandle);
+            bypass.push_back(media ? 0 : (nonMedia ? 1 : -1));
+        }
+        pdx217UpdateDapActivity(handles.data(), bypass.data(), handles.size(), source, destination);
+    }
 };
 
 // Keep the forwarding client alive until the original manager is destroyed.
@@ -177,25 +235,30 @@ extern "C" __attribute__((visibility("default")))
 AudioPolicyInterface* createAudioPolicyManager(AudioPolicyClientInterface* clientInterface) {
     if (!clientInterface || gManager) return nullptr;
     auto proxy = std::make_unique<Pdx217PolicyClient>(clientInterface);
-    AudioPolicyManager* apm = nullptr;
+    Pdx217AudioPolicyManager* apm = nullptr;
     media::AudioPolicyConfig apmConfig;
     if (status_t status = proxy->getAudioPolicyConfig(&apmConfig); status == OK) {
         auto config = AudioPolicyConfig::loadFromApmAidlConfigWithFallback(apmConfig);
-        apm = new AudioPolicyManager(config,
+        apm = new Pdx217AudioPolicyManager(config,
                 loadApmEngineLibraryAndCreateEngine(
                         config->getEngineLibraryNameSuffix(), apmConfig.engineConfig),
                 proxy.get());
     } else {
         auto config = AudioPolicyConfig::loadFromApmXmlConfigWithFallback();
-        apm = new AudioPolicyManager(config,
+        apm = new Pdx217AudioPolicyManager(config,
                 loadApmEngineLibraryAndCreateEngine(config->getEngineLibraryNameSuffix()),
                 proxy.get());
     }
+    proxy->setActivityPublisher([apm](int32_t source, int32_t destination) {
+        apm->publishActivity(source, destination);
+    });
     if (const status_t status = apm->initialize(); status != OK) {
         ALOGE("Default policy initialization failed: %d", status);
+        proxy->setActivityPublisher({});
         delete apm;
         return nullptr;
     }
+    apm->publishActivity();
     gClient = std::move(proxy);
     gManager = apm;
     ALOGI("Default YAAP policy manager with DAP move observer initialized");
@@ -205,6 +268,7 @@ AudioPolicyInterface* createAudioPolicyManager(AudioPolicyClientInterface* clien
 extern "C" __attribute__((visibility("default")))
 void destroyAudioPolicyManager(AudioPolicyInterface* manager) {
     if (manager == gManager) {
+        gClient->setActivityPublisher({});
         delete manager;
         gManager = nullptr;
         gClient.reset();

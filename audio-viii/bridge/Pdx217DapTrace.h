@@ -37,7 +37,7 @@ public:
     }
 
     status_t process() override {
-        updatePlaybackBinding();
+        mActualIo.store(currentPlaybackIo());
         const auto call = ++mCalls;
         constexpr size_t kSampleLimit = 512;
         const float* in = nullptr;
@@ -123,18 +123,6 @@ public:
                 if (status == OK) ++mDapParamSuccess;
             }
         }
-        if (ret == OK && (cmdCode == EFFECT_CMD_INIT || cmdCode == EFFECT_CMD_SET_CONFIG ||
-                          cmdCode == EFFECT_CMD_ENABLE) && replyData && replySize &&
-                *replySize >= sizeof(int32_t)) {
-            int32_t status;
-            std::memcpy(&status, replyData, sizeof(status));
-            if (status == OK) {
-                // Revalidate once after reconfiguration, including a donor context reopen.
-                mAttemptedIo.store(0);
-                mBoundIo.store(0);
-                mRouteStatus.store(NO_INIT);
-            }
-        }
         if (cmdCode == EFFECT_CMD_SET_CONFIG) {
             mFloatStereoWrite = false;
             mSampleRate.store(0);
@@ -163,11 +151,8 @@ public:
     status_t close() override { return mEffect->close(); }
 
     status_t dump(int fd) override {
-        dprintf(fd, "    Pdx217DapIoBinding actualIo=%d boundIo=%d status=%d "
-                    "attempts=%llu success=%llu paramWrites=%llu paramSuccess=%llu\n",
-                mActualIo.load(), mBoundIo.load(), mRouteStatus.load(),
-                static_cast<unsigned long long>(mRouteAttempts.load()),
-                static_cast<unsigned long long>(mRouteSuccess.load()),
+        dprintf(fd, "    Pdx217DapIoBinding actualIo=%d paramWrites=%llu paramSuccess=%llu\n",
+                mActualIo.load(),
                 static_cast<unsigned long long>(mDapParamWrites.load()),
                 static_cast<unsigned long long>(mDapParamSuccess.load()));
         dprintf(fd, "    Pdx217DapTrace calls=%llu ok=%llu bypass=%llu error=%llu "
@@ -268,44 +253,7 @@ private:
         return io;
     }
 
-    void updatePlaybackBinding() {
-        const int32_t io = currentPlaybackIo();
-        mActualIo.store(io);
-        if (io <= 0 || mAttemptedIo.load() == io) return;
-
-        // The donor's vendor parameter changes the I/O handle and rebinds its pregain observer.
-        // Send it once per new route or effect configuration, before processing the first block.
-        mAttemptedIo.store(io);
-        ++mRouteAttempts;
-        struct IoParameter {
-            int32_t status;
-            uint32_t psize;
-            uint32_t vsize;
-            int32_t key;
-            int32_t value;
-        };
-        static_assert(offsetof(IoParameter, key) == offsetof(effect_param_t, data));
-        static_assert(sizeof(IoParameter) == sizeof(effect_param_t) + 2 * sizeof(int32_t));
-        constexpr int32_t kDolbyIoHandle = 20;
-        IoParameter param{0, sizeof(int32_t), sizeof(int32_t), kDolbyIoHandle, io};
-        IoParameter reply{};
-        uint32_t replySize = sizeof(int32_t);
-        const status_t result = mEffect->command(EFFECT_CMD_SET_PARAM, sizeof(param),
-                                                 &param, &replySize, &reply);
-        const status_t status = result != OK ? result :
-                (replySize < sizeof(reply.status) ? BAD_VALUE : reply.status);
-        mRouteStatus.store(status);
-        if (status == OK) {
-            mBoundIo.store(io);
-            ++mRouteSuccess;
-        } else {
-            mBoundIo.store(0);
-        }
-    }
-
-    std::atomic<int32_t> mActualIo{0}, mAttemptedIo{0}, mBoundIo{0};
-    std::atomic<status_t> mRouteStatus{NO_INIT};
-    std::atomic<uint64_t> mRouteAttempts{0}, mRouteSuccess{0};
+    std::atomic<int32_t> mActualIo{0};
     std::atomic<uint64_t> mDapParamWrites{0}, mDapParamSuccess{0};
 
     const sp<EffectHalInterface> mEffect;

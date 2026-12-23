@@ -1,23 +1,24 @@
-# PDX217 Dolby output route
+# PDX217 Dolby output route and activity control
 
-The YAAP AudioPolicyService already supports loading libaudiopolicymanagercustom.so.
-This module constructs the current default AudioPolicyManager using the same AIDL
-configuration and XML fallback as the default factory. A forwarding client intercepts
-only successful output-mix moveEffects calls. All other operations use the original
-AudioPolicyService client.
+The device-local policy manager uses the YAAP default policy engine.
+The existing custom factory observes successful output-mix moves and snapshots
+the policy's active track clients on start, stop, release and routing updates.
 
-The existing private donor effects factory retains a weak reference to the remote
-session-zero DAP effect. A confirmed move matching its current output queues the
-native Dolby parameter 20 (output I/O handle) to an independent control thread.
-No Binder calls are made by the policy callback; no route calls run in process().
-The added module does not select devices, force volume, modify the PCM signal, set
-an offload flag, or replace the main audioserver binary.
+Reference: Xperia 1 VIII (pdx267), Sony 73.1.A.2.100, API 37.
+The donor audioserver's EffectDapController::checkAudioTracks examines active
+tracks and delivers native parameter 18. Active MUSIC tracks suppress bypass;
+non-media-only playback requests bypass. Idle outputs do not change bypass.
+The port implements this normal playback behavior using YAAP policy clients,
+not an exact reimplementation of every donor offload/flag special case.
 
-Only policy-initiated successful moves with a matching source I/O handle are handled.
-A missing match is logged, not guessed. An effect that closes before delivery may
-reject the update. The actual audio effect and native DMS parameters must be verified
-on the device. The framework and proprietary hardware stacks are not edited.
+The private effects factory tracks the session-zero DAP effect by weak reference.
+One control worker serializes native parameter 20 (output I/O handle) and
+parameter 18 (bypass). The PCM trace observes the thread handle only; it no longer
+writes the route from process(). Native DMS processing, volume listeners, DAP
+libraries, user-selected profiles and the independent DVS path remain unchanged.
+The code does not replace audioserver, alter PCM, or force pregain.
 
-The forwarding signatures and factory configuration are based on the YAAP AOSP
-AudioPolicyService source. Its copyright is preserved and the local bridge's
-Apache-2.0 license applies. Revalidate those signatures on framework upgrades.
+The controller was exercised in a host-side mock test for route transitions,
+media/non-media updates, idle and rapid in-flight reversal. Actual Android
+compilation, device behavior and compressed/offload routes require validation.
+Original Sony, Dolby and AOSP copyrights and license terms remain unchanged.

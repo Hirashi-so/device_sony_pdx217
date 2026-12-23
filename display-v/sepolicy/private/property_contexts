@@ -1,0 +1,7 @@
+ro.sys.colorgamut.supported                   u:object_r:pdx217_display_config_prop:s0 exact bool
+ro.service.xrfm.supported                     u:object_r:pdx217_display_config_prop:s0 exact bool
+persist.sony.colorgamut.mode                  u:object_r:pdx217_display_settings_prop:s0 exact int
+persist.sony.colorgamut.current.mode          u:object_r:pdx217_display_settings_prop:s0 exact int
+persist.sony.automaster.mode                  u:object_r:pdx217_display_settings_prop:s0 exact bool
+persist.sony.display.dynamic_tone_mapping.mode u:object_r:pdx217_display_settings_prop:s0 exact bool
+persist.service.xrfm.mode                     u:object_r:pdx217_display_settings_prop:s0 exact int

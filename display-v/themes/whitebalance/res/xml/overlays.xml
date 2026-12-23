@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<overlay>
+    <item target="style/AppTheme" value="@style/Pdx217ExpressiveMain" />
+    <item target="drawable/switchbar_background" value="@drawable/pdx217_switchbar" />
+    <item target="color/switch_bar_background" value="@color/pdx217_container" />
+    <item target="color/slide_bar_preset" value="@color/pdx217_primary" />
+    <item target="color/switchbar_switch_thumb_tint" value="@color/pdx217_switch_thumb" />
+    <item target="color/switchbar_switch_track_tint" value="@color/pdx217_switch_track" />
+</overlay>

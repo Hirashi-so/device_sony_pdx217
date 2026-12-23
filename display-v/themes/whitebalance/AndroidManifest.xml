@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.pdx217.display.theme.whitebalance">
+    <application android:hasCode="false" />
+    <overlay android:targetPackage="com.sonymobile.whitebalance" android:isStatic="true"
+        android:priority="280" android:resourcesMap="@xml/overlays" />
+</manifest>

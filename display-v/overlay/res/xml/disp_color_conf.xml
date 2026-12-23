@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Config xmlns:app="http://schemas.android.com/apk/res-auto" app:type="color" app:version="1.0">
+    <Mode app:in_normal="1" app:in_overwrite="1" app:in_provisional="2" app:mode_id="1" app:name="MODE_CREATOR" app:parent_id="1" app:renderintent="0" app:sspp_mode="0" app:wb_mode="0" />
+    <Mode app:in_normal="1" app:in_overwrite="1" app:in_provisional="1" app:mode_id="2" app:name="MODE_STANDARD" app:parent_id="2" app:renderintent="3" app:sspp_mode="1" app:wb_mode="1" />
+    <Mode app:in_normal="0" app:in_overwrite="1" app:in_provisional="0" app:mode_id="10" app:name="MODE_EXTENSION_A" app:parent_id="1" app:renderintent="0" app:sspp_mode="2" app:wb_mode="0" />
+    <Mode app:in_normal="0" app:in_overwrite="1" app:in_provisional="0" app:mode_id="11" app:name="MODE_EXTENSION_B" app:parent_id="1" app:renderintent="0" app:sspp_mode="3" app:wb_mode="0" />
+    <Mode app:in_normal="0" app:in_overwrite="1" app:in_provisional="0" app:mode_id="12" app:name="MODE_STANDARD_EXT_A" app:parent_id="2" app:renderintent="257" app:sspp_mode="1" app:wb_mode="1" />
+    <Mode app:in_normal="0" app:in_overwrite="1" app:in_provisional="0" app:mode_id="13" app:name="MODE_STANDARD_EXT_B" app:parent_id="2" app:renderintent="258" app:sspp_mode="1" app:wb_mode="1" />
+    <Mode app:in_normal="0" app:in_overwrite="1" app:in_provisional="0" app:mode_id="14" app:name="MODE_GAME" app:parent_id="1" app:renderintent="259" app:sspp_mode="0" app:wb_mode="0" />
+    <Mode app:in_normal="0" app:in_overwrite="1" app:in_provisional="0" app:mode_id="15" app:name="MODE_GAME_EXT_A" app:parent_id="1" app:renderintent="260" app:sspp_mode="0" app:wb_mode="0" />
+    <Mode app:in_normal="0" app:in_overwrite="1" app:in_provisional="0" app:mode_id="16" app:name="MODE_GAME_EXT_B" app:parent_id="1" app:renderintent="261" app:sspp_mode="0" app:wb_mode="0" />
+</Config>

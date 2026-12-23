@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.pdx217.display.overlay">
+    <application android:hasCode="false" />
+    <overlay android:targetPackage="com.sonymobile.displaybooster"
+        android:isStatic="true" android:priority="275"
+        android:resourcesMap="@xml/overlays" />
+</manifest>

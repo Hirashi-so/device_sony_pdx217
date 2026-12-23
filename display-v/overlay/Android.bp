@@ -1,0 +1,15 @@
+package {
+    default_applicable_licenses: ["pdx217_display_overlay_license"],
+}
+
+license {
+    name: "pdx217_display_overlay_license",
+    license_kinds: ["legacy_proprietary"],
+}
+
+runtime_resource_overlay {
+    name: "Pdx217VDisplayOverlay",
+    product_specific: true,
+    certificate: "platform",
+    sdk_version: "current",
+}

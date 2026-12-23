@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string-array name="config_deviceSpecificSystemServices" translatable="false">
+        <item>org.pdx217.display.Pdx217DisplayService</item>
+    </string-array>
+</resources>

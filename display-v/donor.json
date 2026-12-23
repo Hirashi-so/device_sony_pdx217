@@ -1,0 +1,34 @@
+{
+  "DisplayBooster-Pdx234.apk": {
+    "path": "product/overlay/DisplayBooster-Pdx234.apk",
+    "entries": {
+      "resources.arsc": "3539b38aca6af4c85897e6f3c172975e441315135df3e3608287924d9ab85926",
+      "AndroidManifest.xml": "52fa4a61fc2e7f39e5b2783aa34486f7a8a0bc007b2cf9cd9c7620b28a1369ad"
+    }
+  },
+  "DisplayModeProvider.apk": {
+    "path": "product/app/DisplayModeProvider/DisplayModeProvider.apk",
+    "entries": {
+      "classes.dex": "10044fefdc8a670eecba90611b81f34e252e429baf1777e58481ae60a02e9f64",
+      "resources.arsc": "53fbae1a8284936ef74ec346a078482868fa46dd3357487883733e6e39c71d41",
+      "AndroidManifest.xml": "aa83992503b50296055848ac33015a9b8d973dff0de22f58ed6881f68a06da2c"
+    }
+  },
+  "SomcColorGamut.apk": {
+    "path": "system_ext/priv-app/SomcColorGamut/SomcColorGamut.apk",
+    "entries": {
+      "classes.dex": "48f9020e8f88f695e997f5f06bba21fe819f8ea1e921541ac58946bb226c6deb",
+      "classes2.dex": "cc397a632a086b1d684c2876100b78bb216d75f10a4eca030ba72888c3261f71",
+      "resources.arsc": "f980c6d3be0663d4341ec47a1af3d775dd1c1ab8950c0de6a1b4cdc3f442c3e8",
+      "AndroidManifest.xml": "a73be8c91db798b95401e3e0c0ddb503168fc21e224c98b8590eb3ff87fb727a"
+    }
+  },
+  "DisplayBooster.apk": {
+    "path": "system_ext/priv-app/DisplayBooster/DisplayBooster.apk",
+    "entries": {
+      "resources.arsc": "ea8355629b22e4ced5acc05c162f224c5682cd0099e5fb78e3e4a1040e7aa114",
+      "AndroidManifest.xml": "a8dec0b70dc48a5b7fe56d55fab38c16c7da6032261995b36493225603f0d61d",
+      "classes.dex": "4a3dfbdd3086afab09b36d4226afacca97b5c813975c13afa04aa28f238f8868"
+    }
+  }
+}

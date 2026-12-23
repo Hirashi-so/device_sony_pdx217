@@ -65,3 +65,5 @@ $(call inherit-product, device/sony/pdx217/camera/camera.mk)
 $(call inherit-product, device/sony/pdx217/dvs/dvs.mk)
 
 $(call inherit-product, device/sony/pdx217/audio-viii/audio-viii.mk)
+
+$(call inherit-product, device/sony/pdx217/display-v/display-v.mk)

@@ -1,0 +1,2 @@
+get_prop(devicesetting_app, pdx217_display_config_prop)
+set_prop(devicesetting_app, pdx217_display_settings_prop)

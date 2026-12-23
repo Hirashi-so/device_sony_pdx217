@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <attr name="in_normal" format="integer" />
+    <attr name="in_overwrite" format="integer" />
+    <attr name="in_provisional" format="integer" />
+    <attr name="mode_id" format="integer" />
+    <attr name="name" format="string" />
+    <attr name="parent_id" format="integer" />
+    <attr name="renderintent" format="integer" />
+    <attr name="sspp_mode" format="integer" />
+    <attr name="type" format="string" />
+    <attr name="version" format="string" />
+    <attr name="wb_mode" format="integer" />
+    <bool name="config_DynamicToneMappingSupported">false</bool>
+</resources>

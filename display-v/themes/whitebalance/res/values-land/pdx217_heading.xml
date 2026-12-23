@@ -1,0 +1,7 @@
+<resources>
+    <style name="Pdx217DisplayHeading" parent="@android:style/TextAppearance.DeviceDefault.Large">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+</resources>

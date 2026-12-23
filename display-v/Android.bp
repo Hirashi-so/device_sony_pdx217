@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: Apache-2.0
+package {
+    default_applicable_licenses: ["pdx217_display_source_license"],
+}
+
+license {
+    name: "pdx217_display_source_license",
+    visibility: ["//visibility:public"],
+    license_kinds: ["SPDX-license-identifier-Apache-2.0"],
+    license_text: ["NOTICE"],
+}

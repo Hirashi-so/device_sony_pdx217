@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+java_library {
+    name: "Pdx217DisplayService",
+    srcs: ["src/**/*.java"],
+    libs: ["android_system_server_stubs_current_exportable"],
+    static_libs: ["//hardware/sony:vendor.semc.hardware.display-V2.0-java"],
+    installable: true,
+    system_ext_specific: true,
+}

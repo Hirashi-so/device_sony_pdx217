@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<auto_provisional_app_list>
+    <target_package>
+        <package_name>com.sonymobile.cinemapro</package_name>
+        <hashed_signature>BA96BD54B5E71823644C826309AB4B2AAF2543021779E40D46F5A151BDCE4F62</hashed_signature>
+    </target_package>
+    <target_package>
+        <package_name>com.sonymobile.cinemapro</package_name>
+        <hashed_signature>BC01A8CD9E5D87854F6DC4C84AED49EDC34AC196C00B89623CEA6CCBBDEA627B</hashed_signature>
+    </target_package>
+    <target_package>
+        <package_name>com.sonymobile.extmonitorapp</package_name>
+        <hashed_signature>BA96BD54B5E71823644C826309AB4B2AAF2543021779E40D46F5A151BDCE4F62</hashed_signature>
+    </target_package>
+    <target_package>
+        <package_name>com.sonymobile.extmonitorapp</package_name>
+        <hashed_signature>BC01A8CD9E5D87854F6DC4C84AED49EDC34AC196C00B89623CEA6CCBBDEA627B</hashed_signature>
+    </target_package>
+    <target_package>
+        <package_name>com.sonymobile.photopro</package_name>
+        <hashed_signature>BA96BD54B5E71823644C826309AB4B2AAF2543021779E40D46F5A151BDCE4F62</hashed_signature>
+    </target_package>
+    <target_package>
+        <package_name>com.sonymobile.photopro</package_name>
+        <hashed_signature>BC01A8CD9E5D87854F6DC4C84AED49EDC34AC196C00B89623CEA6CCBBDEA627B</hashed_signature>
+    </target_package>
+    <target_package>
+        <package_name>jp.co.sony.mc.videopro</package_name>
+        <hashed_signature>BA96BD54B5E71823644C826309AB4B2AAF2543021779E40D46F5A151BDCE4F62</hashed_signature>
+    </target_package>
+    <target_package>
+        <package_name>jp.co.sony.mc.videopro</package_name>
+        <hashed_signature>BC01A8CD9E5D87854F6DC4C84AED49EDC34AC196C00B89623CEA6CCBBDEA627B</hashed_signature>
+    </target_package>
+    <target_package>
+        <package_name>com.sonymobile.photopro</package_name>
+        <hashed_signature>44CC5A08EA76E5D52D0A1B95758FFE2561A7D7B60CC5F71362A942CAA55DF9D8</hashed_signature>
+    </target_package>
+    <target_package>
+        <package_name>com.sonymobile.cinemapro</package_name>
+        <hashed_signature>44CC5A08EA76E5D52D0A1B95758FFE2561A7D7B60CC5F71362A942CAA55DF9D8</hashed_signature>
+    </target_package>
+    <target_package>
+        <package_name>jp.co.sony.mc.videopro</package_name>
+        <hashed_signature>44CC5A08EA76E5D52D0A1B95758FFE2561A7D7B60CC5F71362A942CAA55DF9D8</hashed_signature>
+    </target_package>
+</auto_provisional_app_list>

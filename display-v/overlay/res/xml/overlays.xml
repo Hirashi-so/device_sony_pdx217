@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<overlay>
+    <item target="attr/in_normal" value="@attr/in_normal" />
+    <item target="attr/in_overwrite" value="@attr/in_overwrite" />
+    <item target="attr/in_provisional" value="@attr/in_provisional" />
+    <item target="attr/mode_id" value="@attr/mode_id" />
+    <item target="attr/name" value="@attr/name" />
+    <item target="attr/parent_id" value="@attr/parent_id" />
+    <item target="attr/renderintent" value="@attr/renderintent" />
+    <item target="attr/sspp_mode" value="@attr/sspp_mode" />
+    <item target="attr/type" value="@attr/type" />
+    <item target="attr/version" value="@attr/version" />
+    <item target="attr/wb_mode" value="@attr/wb_mode" />
+    <item target="xml/disp_color_conf" value="@xml/disp_color_conf" />
+    <item target="xml/auto_provisional_app_list" value="@xml/auto_provisional_app_list" />
+    <item target="xml/whitelist_displaybooster" value="@xml/whitelist_displaybooster" />
+    <item target="bool/config_DynamicToneMappingSupported" value="@bool/config_DynamicToneMappingSupported" />
+</overlay>

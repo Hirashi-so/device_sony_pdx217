@@ -1,0 +1,55 @@
+{
+  "DisplayBooster.apk": {
+    "com/sonymobile/displaybooster/BacklightBoostManager": [
+      "<init>(Landroid/content/Context;)V",
+      "destroy()V",
+      "notifyRestartTimer()V",
+      "notifyScreenOff()V",
+      "notifyScreenOn()V"
+    ],
+    "com/sonymobile/displaybooster/BrightnessModeObserver": [
+      "<init>(Landroid/content/Context;Landroid/os/Handler;)V",
+      "isSensorMonitorUsed()Z",
+      "notifyHbmStatus(I)V",
+      "notifySbmStatus(I)V",
+      "registerSensorMonitor(I)V",
+      "unregisterSensorMonitor(I)V",
+      "updateBrightnessMode()V",
+      "onDisplayAdded(I)V",
+      "onDisplayChanged(I)V",
+      "onDisplayRemoved(I)V",
+      "registerSensorMonitorDTM()V",
+      "unregisterSensorMonitorDTM()V",
+      "updateScreenBrightnessMode(I)V"
+    ],
+    "com/sonymobile/displaybooster/FpsModeManager": [
+      "<init>(Landroid/content/Context;Landroid/os/Handler;)V",
+      "restoreDisplayportMode()V",
+      "restoreFpsMode()V",
+      "setFrameSkipFps(I)V",
+      "startWatchDogTimer()Z",
+      "stopWatchDogTimer()V",
+      "updateFpsMode()V",
+      "StartOverwriteRefreshRate(ILjava/lang/String;)Z",
+      "StopOverwriteRefreshRate()Z",
+      "foregroundChanged(Ljava/util/ArrayList;)V",
+      "getDisplayportModeFromSettings()I",
+      "onDisplayAdded(I)V",
+      "onDisplayChanged(I)V",
+      "onDisplayRemoved(I)V",
+      "processFpsMode(I)V",
+      "setDisplayportMode(I)V",
+      "setOverDriveMode()V",
+      "setOverwriteRefreshRate(II)Z",
+      "setUserFpsMode()V"
+    ],
+    "com/sonymobile/displaybooster/utils/RootTaskHelper": [
+      "<init>(Landroid/content/Context;)V"
+    ]
+  },
+  "SomcColorGamut.apk": {
+    "com/sonymobile/colorgamut/settings/SettingsAvailability": [
+      "isHighRefreshRateEnabled(Landroid/content/Context;)Z"
+    ]
+  }
+}

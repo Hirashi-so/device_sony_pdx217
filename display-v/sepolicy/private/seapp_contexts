@@ -1,0 +1,4 @@
+user=_app seinfo=platform isPrivApp=true name=com.sonymobile.displaybooster domain=devicesetting_app type=app_data_file levelFrom=user
+user=_app seinfo=platform isPrivApp=true name=com.sonymobile.colorgamut domain=devicesetting_app type=app_data_file levelFrom=user
+user=_app seinfo=platform isPrivApp=true name=com.sonymobile.swiqisystemservice domain=devicesetting_app type=app_data_file levelFrom=user
+user=_app seinfo=platform isPrivApp=true name=com.sonymobile.whitebalance domain=devicesetting_app type=app_data_file levelFrom=user

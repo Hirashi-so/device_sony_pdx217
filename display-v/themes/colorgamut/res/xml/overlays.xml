@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<overlay>
+    <item target="style/AppTheme" value="@style/Pdx217ExpressiveDisplay" />
+    <item target="drawable/switchbar_background" value="@drawable/pdx217_switchbar" />
+    <item target="color/switch_bar_background" value="@color/pdx217_container" />
+    <item target="style/AppTheme.Light" value="@style/Pdx217ExpressiveMain" />
+    <item target="color/colorAccent" value="@color/pdx217_primary" />
+    <item target="drawable/button_background" value="@drawable/pdx217_button" />
+    <item target="color/switchbar_switch_thumb_tint" value="@color/pdx217_switch_thumb" />
+    <item target="color/switchbar_switch_track_tint" value="@color/pdx217_switch_track" />
+    <item target="style/Switch.SettingsLib" value="@style/Pdx217Switch" />
+    <item target="style/ActionPrimaryButton" value="@style/Pdx217PrimaryButton" />
+    <item target="style/ActionPrimaryButtonPostNagara" value="@style/Pdx217PrimaryButton" />
+    <item target="drawable/pdx217_group_top" value="@drawable/pdx217_group_top" />
+    <item target="drawable/pdx217_group_bottom" value="@drawable/pdx217_group_bottom" />
+</overlay>

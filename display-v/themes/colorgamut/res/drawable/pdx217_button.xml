@@ -1,0 +1,4 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false"><shape><solid android:color="@color/pdx217_container_high" /><corners android:radius="24dp" /></shape></item>
+    <item><ripple android:color="@color/pdx217_ripple"><item><shape><solid android:color="@color/pdx217_primary" /><corners android:radius="24dp" /></shape></item></ripple></item>
+</selector>

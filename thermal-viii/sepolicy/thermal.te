@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+type vendor_pdx217_sony_thermal, domain;
+type vendor_pdx217_sony_thermal_exec, exec_type, vendor_file_type, file_type;
+type vendor_pdx217_sony_thermal_service, service_manager_type, hal_service_type;
+hal_attribute(pdx217_sony_thermal)
+init_daemon_domain(vendor_pdx217_sony_thermal)
+hal_server_domain(vendor_pdx217_sony_thermal, hal_pdx217_sony_thermal)
+binder_use(vendor_pdx217_sony_thermal)
+hal_attribute_service(hal_pdx217_sony_thermal, vendor_pdx217_sony_thermal_service)
+hal_client_domain(platform_app, hal_pdx217_sony_thermal)
+binder_call(hal_pdx217_sony_thermal_client, hal_pdx217_sony_thermal_server)
+binder_call(hal_pdx217_sony_thermal_server, hal_pdx217_sony_thermal_client)
+r_dir_file(vendor_pdx217_sony_thermal, vendor_configs_file)
+allow vendor_pdx217_sony_thermal vendor_thermal-engine:unix_stream_socket connectto;
+allow vendor_pdx217_sony_thermal vendor_thermal_socket:sock_file write;
+
+hal_client_domain(platform_app_36, hal_pdx217_sony_thermal)
+allow vendor_pdx217_sony_thermal proc_stat:file r_file_perms;

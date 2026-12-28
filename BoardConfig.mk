@@ -53,3 +53,5 @@ BOARD_VENDOR_SEPOLICY_DIRS += device/sony/pdx217/dvs/sepolicy
 include device/sony/pdx217/audio-viii/BoardConfigAudio.mk
 
 include device/sony/pdx217/display-v/board.mk
+
+include device/sony/pdx217/thermal-viii/board.mk

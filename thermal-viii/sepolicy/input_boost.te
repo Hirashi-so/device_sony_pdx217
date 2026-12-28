@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+type vendor_pdx217_input_boost, domain;
+type vendor_pdx217_input_boost_exec, exec_type, vendor_file_type, file_type;
+type vendor_pdx217_input_boost_service, service_manager_type, hal_service_type;
+hal_attribute(pdx217_input_boost)
+init_daemon_domain(vendor_pdx217_input_boost)
+hal_server_domain(vendor_pdx217_input_boost, hal_pdx217_input_boost)
+binder_use(vendor_pdx217_input_boost)
+hal_attribute_service(hal_pdx217_input_boost, vendor_pdx217_input_boost_service)
+hal_client_domain(platform_app_36, hal_pdx217_input_boost)
+binder_call(hal_pdx217_input_boost_client, hal_pdx217_input_boost_server)
+binder_call(hal_pdx217_input_boost_server, hal_pdx217_input_boost_client)
+hwbinder_use(vendor_pdx217_input_boost)
+binder_call(vendor_pdx217_input_boost, vendor_hal_perf_default)
+allow vendor_pdx217_input_boost vendor_hal_perf_hwservice:hwservice_manager find;
+get_prop(vendor_pdx217_input_boost, vendor_pdx217_perfagent_prop)

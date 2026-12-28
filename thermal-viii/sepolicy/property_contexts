@@ -1,0 +1,6 @@
+vendor.perfagent.product.name u:object_r:vendor_pdx217_perfagent_prop:s0 exact string
+persist.vendor.perfagent.loglevel u:object_r:vendor_pdx217_perfagent_prop:s0 exact string
+persist.vendor.perfagent.mcocore.loglevel u:object_r:vendor_pdx217_perfagent_prop:s0 exact string
+
+persist.vendor.battery.smt_chg u:object_r:vendor_pdx217_charger_prop:s0 exact string
+persist.vendor.battery.charge u:object_r:vendor_pdx217_charger_prop:s0 exact string

@@ -1,0 +1,37 @@
+// SPDX-License-Identifier: Apache-2.0
+package {
+    default_applicable_licenses: ["pdx217_input_boost_license"],
+}
+
+license {
+    name: "pdx217_input_boost_license",
+    license_kinds: ["SPDX-license-identifier-Apache-2.0"],
+    license_text: ["NOTICE"],
+}
+
+aidl_interface {
+    name: "vendor.pdx217.stamina",
+    owner: "Hirashi-so",
+    vendor_available: true,
+    srcs: ["vendor/pdx217/stamina/IInputBoost.aidl"],
+    stability: "vintf",
+    frozen: true,
+    versions_with_info: [{ version: "1", imports: [] }],
+    backend: {
+        cpp: { enabled: false },
+        java: { enabled: false },
+        ndk: { enabled: true },
+    },
+}
+
+cc_binary {
+    name: "pdx217-input-boost-service",
+    vendor: true,
+    relative_install_path: "hw",
+    srcs: ["InputBoost.cpp"],
+    shared_libs: ["libbinder_ndk", "libdl", "liblog", "vendor.pdx217.stamina-V1-ndk"],
+    init_rc: ["input-boost.rc"],
+    vintf_fragments: ["input-boost.xml"],
+    compile_multilib: "64",
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+}

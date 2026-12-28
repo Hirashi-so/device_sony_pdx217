@@ -1,0 +1,25 @@
+<compatibility-matrix version="1.0" type="framework">
+    <hal format="aidl" optional="true">
+        <name>vendor.semc.hardware.aidlthermal</name>
+        <version>2</version>
+        <interface>
+            <name>ISomcThermalEngineWrapper</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
+        <name>vendor.somc.hardware.perfagent</name>
+        <version>1</version>
+        <interface><name>IPerfAgent</name><instance>default</instance></interface>
+    </hal>
+    <hal format="aidl" optional="true">
+        <name>vendor.somc.hardware.aidlsuperstamina</name>
+        <version>1</version>
+        <interface><name>ISuperStamina</name><instance>default</instance></interface>
+    </hal>
+    <hal format="aidl" optional="true">
+        <name>vendor.pdx217.stamina</name>
+        <version>1</version>
+        <interface><name>IInputBoost</name><instance>default</instance></interface>
+    </hal>
+</compatibility-matrix>

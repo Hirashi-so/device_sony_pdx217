@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="battery_saver">STAMINA 모드</string>
+    <string name="battery_saver_master_switch_title">STAMINA 모드 사용</string>
+</resources>

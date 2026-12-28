@@ -1,0 +1,386 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Copyright 2025 Sony Corporation. Adapted for Xperia PRO-I. -->
+<Feature>
+    <Name>MultiCoreOptimizer</Name>
+    <Timeout>300000</Timeout>
+    <GeneralAppConfigSet>game_default</GeneralAppConfigSet>
+    <Apps>
+    </Apps>
+    <IgnoreApps>
+    </IgnoreApps>
+    <Stats>
+        <Num>Duration, Count, FpsVerdict.Terrible, FpsVerdict.Bad, FpsVerdict.Good, FpsVerdict.Excessive, ThermalVerdict.Low, ThermalVerdict.Mid, ThermalVerdict.High,
+            PerfLevel.Cpu.0.0, PerfLevel.Cpu.0.1, PerfLevel.Cpu.0.2, PerfLevel.Cpu.0.3, PerfLevel.Cpu.0.4, PerfLevel.Cpu.0.5, PerfLevel.Cpu.0.6, PerfLevel.Cpu.0.7, PerfLevel.Cpu.0.8, PerfLevel.Cpu.0.9,
+            PerfLevel.Cpu.1.0, PerfLevel.Cpu.1.1, PerfLevel.Cpu.1.2, PerfLevel.Cpu.1.3, PerfLevel.Cpu.1.4, PerfLevel.Cpu.1.5, PerfLevel.Cpu.1.6, PerfLevel.Cpu.1.7, PerfLevel.Cpu.1.8, PerfLevel.Cpu.1.9</Num>
+        <Decimal>FpsVerdict.Raw.Average, FpsVerdict.Raw.Stdev, ThermalVerdict.Raw.Begin, ThermalVerdict.Raw.End, ThermalVerdict.Raw.Min, ThermalVerdict.Raw.Max, ThermalVerdict.Raw.Average</Decimal>
+        <Str>Timestamp, FpsOptimizer, TargetFps, UserIntention.Thermal</Str>
+    </Stats>
+    <ConfigSets>
+        <ConfigSet id="game_default" filterTypes="fpsOptimizer, thermal, fps">
+            <Config>
+                <!-- fpsOptimizer="off" -->
+                <StaticSetting>
+                    <MpctlRawResources />
+                    <SysfsNodeRawResources />
+                </StaticSetting>
+                <FpsProvider>0, 500, 500</FpsProvider>
+                <ThermalProvider>1, 1000</ThermalProvider>
+                <CpuProvider>0, 1000</CpuProvider>
+                <FpsTargetDetector>500, 0, 0, 0, 1, 20000, 1, 40000</FpsTargetDetector>
+                <FpsQualityJudger>0, 500, 0, 0, 0, 0, 0, 500, 1, 5000</FpsQualityJudger>
+                <ThermalQualityJudger>0, 1000, 60000, 10000, 6500, 2000, 2000, 0, 1000</ThermalQualityJudger>
+                <CpuJudger>0, 10000, 80000, 60000</CpuJudger>
+                <CpuManagers>
+                    <CpuManager>perf_set_cpu_cap_for_game, 0, 100, 60, 2, 500, 10000, 10, 20, 2
+                        <WeightsSet>
+                            <Weights>0, 0, 0, 0, 0, 0, 0, 0, 0, 0</Weights>
+                            <!-- high perf(low temp) -->
+                            <Weights>0, 0, 0, 0, 0, 0, 0, 0, 0, 0</Weights>
+                            <!-- mid perf(mid temp) -->
+                            <Weights>0, 0, 0, 0, 0, 0, 0, 0, 0, 0</Weights>
+                            <!-- low perf(high temp) -->
+                        </WeightsSet>
+                    </CpuManager>
+                </CpuManagers>
+            </Config>
+            <Config thermal="low">
+                <!-- fpsOptimizer="off" -->
+                <StaticSetting>
+                    <MpctlRawResources />
+                    <SysfsNodeRawResources />
+                </StaticSetting>
+                <FpsProvider>0, 500, 500</FpsProvider>
+                <ThermalProvider>1, 1000</ThermalProvider>
+                <CpuProvider>0, 1000</CpuProvider>
+                <FpsTargetDetector>500, 0, 0, 0, 1, 20000, 1, 40000</FpsTargetDetector>
+                <FpsQualityJudger>0, 500, 120, 0, 120, 0, 0, 500, 1, 5000</FpsQualityJudger>
+                <ThermalQualityJudger>1, 1000, 60000, 17500, 5500, 2000, 2000, 0, 1000</ThermalQualityJudger>
+                <CpuJudger>0, 10000, 80000, 60000</CpuJudger>
+                <CpuManagers>
+                    <CpuManager>perf_set_cpu_cap_for_game_with_thermal_limit_low, 1, 100, 60, 2, 500, 10000, 10, 20, 2
+                        <WeightsSet>
+                            <Weights>100, 100,   0</Weights>
+                            <!-- high perf(low temp) -->
+                            <Weights>100,   0, 100</Weights>
+                            <!-- mid perf(mid temp) -->
+                            <Weights>  0, 100, 100</Weights>
+                            <!-- low perf(high temp) -->
+                        </WeightsSet>
+                    </CpuManager>
+                </CpuManagers>
+            </Config>
+            <Config thermal="mid">
+                <!-- fpsOptimizer="off" -->
+                <StaticSetting>
+                    <MpctlRawResources />
+                    <SysfsNodeRawResources />
+                </StaticSetting>
+                <FpsProvider>0, 500, 500</FpsProvider>
+                <ThermalProvider>1, 1000</ThermalProvider>
+                <CpuProvider>0, 1000</CpuProvider>
+                <FpsTargetDetector>500, 0, 0, 0, 1, 20000, 1, 40000</FpsTargetDetector>
+                <FpsQualityJudger>0, 500, 120, 0, 120, 0, 0, 500, 1, 5000</FpsQualityJudger>
+                <ThermalQualityJudger>1, 1000, 60000, 10000, 6500, 2000, 2000, 0, 1000</ThermalQualityJudger>
+                <CpuJudger>0, 10000, 80000, 60000</CpuJudger>
+                <CpuManagers>
+                    <CpuManager>perf_set_cpu_cap_for_game_with_thermal_limit_mid, 1, 100, 60, 2, 500, 10000, 10, 20, 2
+                        <WeightsSet>
+                            <Weights>100, 100,   0</Weights>
+                            <!-- high perf(low temp) -->
+                            <Weights>100,   0, 100</Weights>
+                            <!-- mid perf(mid temp) -->
+                            <Weights>  0, 100, 100</Weights>
+                            <!-- low perf(high temp) -->
+                        </WeightsSet>
+                    </CpuManager>
+                </CpuManagers>
+            </Config>
+            <Config thermal="high">
+                <!-- fpsOptimizer="off" -->
+                <StaticSetting>
+                    <MpctlRawResources />
+                    <SysfsNodeRawResources />
+                </StaticSetting>
+                <FpsProvider>0, 500, 500</FpsProvider>
+                <ThermalProvider>1, 1000</ThermalProvider>
+                <CpuProvider>0, 1000</CpuProvider>
+                <FpsTargetDetector>500, 0, 0, 0, 1, 20000, 1, 40000</FpsTargetDetector>
+                <FpsQualityJudger>0, 500, 120, 0, 120, 0, 0, 500, 1, 5000</FpsQualityJudger>
+                <ThermalQualityJudger>1, 1000, 60000, 10000, 6500, 2000, 2000, 0, 1000</ThermalQualityJudger>
+                <CpuJudger>0, 10000, 80000, 60000</CpuJudger>
+                <CpuManagers>
+                    <CpuManager>perf_set_cpu_cap_for_game_with_thermal_limit_mid, 1, 100, 60, 2, 500, 10000, 10, 20, 2
+                        <WeightsSet>
+                            <Weights>100, 100,   0</Weights>
+                            <!-- high perf(low temp) -->
+                            <Weights>100, 100,   0</Weights>
+                            <!-- mid perf(mid temp) -->
+                            <Weights>100, 100,   0</Weights>
+                            <!-- low perf(high temp) -->
+                        </WeightsSet>
+                    </CpuManager>
+                </CpuManagers>
+            </Config>
+            <Config fpsOptimizer="on">
+                <!-- fpsOptimizer="off" -->
+                <StaticSetting>
+                    <MpctlRawResources />
+                    <SysfsNodeRawResources />
+                </StaticSetting>
+                <FpsProvider>0, 500, 500</FpsProvider>
+                <ThermalProvider>1, 1000</ThermalProvider>
+                <CpuProvider>0, 1000</CpuProvider>
+                <FpsTargetDetector>500, 0, 0, 0, 1, 20000, 1, 40000</FpsTargetDetector>
+                <FpsQualityJudger>0, 500, 0, 0, 0, 0, 0, 500, 1, 5000</FpsQualityJudger>
+                <ThermalQualityJudger>0, 1000, 60000, 10000, 6500, 2000, 2000, 0, 1000</ThermalQualityJudger>
+                <CpuJudger>0, 10000, 80000, 60000</CpuJudger>
+                <CpuManagers>
+                    <CpuManager>perf_set_cpu_cap_for_game, 0, 100, 60, 2, 500, 10000, 10, 20, 2
+                        <WeightsSet>
+                            <Weights>0, 0, 0, 0, 0, 0, 0, 0, 0, 0</Weights>
+                            <!-- high perf(low temp) -->
+                            <Weights>0, 0, 0, 0, 0, 0, 0, 0, 0, 0</Weights>
+                            <!-- mid perf(mid temp) -->
+                            <Weights>0, 0, 0, 0, 0, 0, 0, 0, 0, 0</Weights>
+                            <!-- low perf(high temp) -->
+                        </WeightsSet>
+                    </CpuManager>
+                </CpuManagers>
+            </Config>
+            <Config fpsOptimizer="on" thermal="low">
+                <!-- fpsOptimizer="off" -->
+                <StaticSetting>
+                    <MpctlRawResources />
+                    <SysfsNodeRawResources />
+                </StaticSetting>
+                <FpsProvider>0, 500, 500</FpsProvider>
+                <ThermalProvider>1, 1000</ThermalProvider>
+                <CpuProvider>0, 1000</CpuProvider>
+                <FpsTargetDetector>500, 0, 0, 0, 1, 20000, 1, 40000</FpsTargetDetector>
+                <FpsQualityJudger>0, 500, 120, 0, 120, 0, 0, 500, 1, 5000</FpsQualityJudger>
+                <ThermalQualityJudger>1, 1000, 60000, 17500, 5500, 2000, 2000, 0, 1000</ThermalQualityJudger>
+                <CpuJudger>0, 10000, 80000, 60000</CpuJudger>
+                <CpuManagers>
+                    <CpuManager>perf_set_cpu_cap_for_game_with_thermal_limit_low, 1, 100, 60, 2, 500, 10000, 10, 20, 2
+                        <WeightsSet>
+                            <Weights>100, 100,   0</Weights>
+                            <!-- high perf(low temp) -->
+                            <Weights>100,   0, 100</Weights>
+                            <!-- mid perf(mid temp) -->
+                            <Weights>  0, 100, 100</Weights>
+                            <!-- low perf(high temp) -->
+                        </WeightsSet>
+                    </CpuManager>
+                </CpuManagers>
+            </Config>
+            <Config fpsOptimizer="on" thermal="low" fps="60">
+                <!-- fpsOptimizer="off" -->
+                <StaticSetting>
+                    <MpctlRawResources />
+                    <SysfsNodeRawResources />
+                </StaticSetting>
+                <FpsProvider>0, 500, 500</FpsProvider>
+                <ThermalProvider>1, 1000</ThermalProvider>
+                <CpuProvider>0, 1000</CpuProvider>
+                <FpsTargetDetector>500, 0, 0, 0, 1, 20000, 1, 40000</FpsTargetDetector>
+                <FpsQualityJudger>0, 500, 120, 0, 120, 0, 0, 500, 1, 5000</FpsQualityJudger>
+                <ThermalQualityJudger>1, 1000, 60000, 17500, 5500, 2000, 2000, 0, 1000</ThermalQualityJudger>
+                <CpuJudger>0, 10000, 80000, 60000</CpuJudger>
+                <CpuManagers>
+                    <CpuManager>perf_set_cpu_cap_for_game_with_thermal_limit_low, 1, 100, 60, 2, 500, 10000, 10, 20, 2
+                        <WeightsSet>
+                            <Weights>100, 100,   0</Weights>
+                            <!-- high perf(low temp) -->
+                            <Weights>100,   0, 100</Weights>
+                            <!-- mid perf(mid temp) -->
+                            <Weights>  0, 100, 100</Weights>
+                            <!-- low perf(high temp) -->
+                        </WeightsSet>
+                    </CpuManager>
+                </CpuManagers>
+            </Config>
+            <Config fpsOptimizer="on" thermal="low" fps="120">
+                <!-- fpsOptimizer="off" -->
+                <StaticSetting>
+                    <MpctlRawResources />
+                    <SysfsNodeRawResources />
+                </StaticSetting>
+                <FpsProvider>0, 500, 500</FpsProvider>
+                <ThermalProvider>1, 1000</ThermalProvider>
+                <CpuProvider>0, 1000</CpuProvider>
+                <FpsTargetDetector>500, 0, 0, 0, 1, 20000, 1, 40000</FpsTargetDetector>
+                <FpsQualityJudger>0, 500, 120, 0, 120, 0, 0, 500, 1, 5000</FpsQualityJudger>
+                <ThermalQualityJudger>1, 1000, 60000, 17500, 5500, 2000, 2000, 0, 1000</ThermalQualityJudger>
+                <CpuJudger>0, 10000, 80000, 60000</CpuJudger>
+                <CpuManagers>
+                    <CpuManager>perf_set_cpu_cap_for_game_with_thermal_limit_low, 1, 100, 60, 2, 500, 10000, 10, 20, 2
+                        <WeightsSet>
+                            <Weights>100, 100,   0</Weights>
+                            <!-- high perf(low temp) -->
+                            <Weights>100,   0, 100</Weights>
+                            <!-- mid perf(mid temp) -->
+                            <Weights>  0, 100, 100</Weights>
+                            <!-- low perf(high temp) -->
+                        </WeightsSet>
+                    </CpuManager>
+                </CpuManagers>
+            </Config>
+            <Config fpsOptimizer="on" thermal="mid">
+                <!-- fpsOptimizer="off" -->
+                <StaticSetting>
+                    <MpctlRawResources />
+                    <SysfsNodeRawResources />
+                </StaticSetting>
+                <FpsProvider>0, 500, 500</FpsProvider>
+                <ThermalProvider>1, 1000</ThermalProvider>
+                <CpuProvider>0, 1000</CpuProvider>
+                <FpsTargetDetector>500, 0, 0, 0, 1, 20000, 1, 40000</FpsTargetDetector>
+                <FpsQualityJudger>0, 500, 120, 0, 120, 0, 0, 500, 1, 5000</FpsQualityJudger>
+                <ThermalQualityJudger>1, 1000, 60000, 10000, 6500, 2000, 2000, 0, 1000</ThermalQualityJudger>
+                <CpuJudger>0, 10000, 80000, 60000</CpuJudger>
+                <CpuManagers>
+                    <CpuManager>perf_set_cpu_cap_for_game_with_thermal_limit_mid, 1, 100, 60, 2, 500, 10000, 10, 20, 2
+                        <WeightsSet>
+                            <Weights>100, 100,   0</Weights>
+                            <!-- high perf(low temp) -->
+                            <Weights>100,   0, 100</Weights>
+                            <!-- mid perf(mid temp) -->
+                            <Weights>  0, 100, 100</Weights>
+                            <!-- low perf(high temp) -->
+                        </WeightsSet>
+                    </CpuManager>
+                </CpuManagers>
+            </Config>
+            <Config fpsOptimizer="on" thermal="mid" fps="60">
+                <!-- fpsOptimizer="off" -->
+                <StaticSetting>
+                    <MpctlRawResources />
+                    <SysfsNodeRawResources />
+                </StaticSetting>
+                <FpsProvider>0, 500, 500</FpsProvider>
+                <ThermalProvider>1, 1000</ThermalProvider>
+                <CpuProvider>0, 1000</CpuProvider>
+                <FpsTargetDetector>500, 0, 0, 0, 1, 20000, 1, 40000</FpsTargetDetector>
+                <FpsQualityJudger>0, 500, 120, 0, 120, 0, 0, 500, 1, 5000</FpsQualityJudger>
+                <ThermalQualityJudger>1, 1000, 60000, 10000, 6500, 2000, 2000, 0, 1000</ThermalQualityJudger>
+                <CpuJudger>0, 10000, 80000, 60000</CpuJudger>
+                <CpuManagers>
+                    <CpuManager>perf_set_cpu_cap_for_game_with_thermal_limit_mid, 1, 100, 60, 2, 500, 10000, 10, 20, 2
+                        <WeightsSet>
+                            <Weights>100, 100,   0</Weights>
+                            <!-- high perf(low temp) -->
+                            <Weights>100,   0, 100</Weights>
+                            <!-- mid perf(mid temp) -->
+                            <Weights>  0, 100, 100</Weights>
+                            <!-- low perf(high temp) -->
+                        </WeightsSet>
+                    </CpuManager>
+                </CpuManagers>
+            </Config>
+            <Config fpsOptimizer="on" thermal="mid" fps="120">
+                <!-- fpsOptimizer="off" -->
+                <StaticSetting>
+                    <MpctlRawResources />
+                    <SysfsNodeRawResources />
+                </StaticSetting>
+                <FpsProvider>0, 500, 500</FpsProvider>
+                <ThermalProvider>1, 1000</ThermalProvider>
+                <CpuProvider>0, 1000</CpuProvider>
+                <FpsTargetDetector>500, 0, 0, 0, 1, 20000, 1, 40000</FpsTargetDetector>
+                <FpsQualityJudger>0, 500, 120, 0, 120, 0, 0, 500, 1, 5000</FpsQualityJudger>
+                <ThermalQualityJudger>1, 1000, 60000, 10000, 6500, 2000, 2000, 0, 1000</ThermalQualityJudger>
+                <CpuJudger>0, 10000, 80000, 60000</CpuJudger>
+                <CpuManagers>
+                    <CpuManager>perf_set_cpu_cap_for_game_with_thermal_limit_mid, 1, 100, 60, 2, 500, 10000, 10, 20, 2
+                        <WeightsSet>
+                            <Weights>100, 100,   0</Weights>
+                            <!-- high perf(low temp) -->
+                            <Weights>100,   0, 100</Weights>
+                            <!-- mid perf(mid temp) -->
+                            <Weights>  0, 100, 100</Weights>
+                            <!-- low perf(high temp) -->
+                        </WeightsSet>
+                    </CpuManager>
+                </CpuManagers>
+            </Config>
+            <Config fpsOptimizer="on" thermal="high">
+                <!-- fpsOptimizer="off" -->
+                <StaticSetting>
+                    <MpctlRawResources />
+                    <SysfsNodeRawResources />
+                </StaticSetting>
+                <FpsProvider>0, 500, 500</FpsProvider>
+                <ThermalProvider>1, 1000</ThermalProvider>
+                <CpuProvider>0, 1000</CpuProvider>
+                <FpsTargetDetector>500, 0, 0, 0, 1, 20000, 1, 40000</FpsTargetDetector>
+                <FpsQualityJudger>0, 500, 120, 0, 120, 0, 0, 500, 1, 5000</FpsQualityJudger>
+                <ThermalQualityJudger>1, 1000, 60000, 10000, 6500, 2000, 2000, 0, 1000</ThermalQualityJudger>
+                <CpuJudger>0, 10000, 80000, 60000</CpuJudger>
+                <CpuManagers>
+                    <CpuManager>perf_set_cpu_cap_for_game_with_thermal_limit_mid, 1, 100, 60, 2, 500, 10000, 10, 20, 2
+                        <WeightsSet>
+                            <Weights>100, 100,   0</Weights>
+                            <!-- high perf(low temp) -->
+                            <Weights>100, 100,   0</Weights>
+                            <!-- mid perf(mid temp) -->
+                            <Weights>100, 100,   0</Weights>
+                            <!-- low perf(high temp) -->
+                        </WeightsSet>
+                    </CpuManager>
+                </CpuManagers>
+            </Config>
+            <Config fpsOptimizer="on" thermal="high" fps="60">
+                <!-- fpsOptimizer="off" -->
+                <StaticSetting>
+                    <MpctlRawResources />
+                    <SysfsNodeRawResources />
+                </StaticSetting>
+                <FpsProvider>0, 500, 500</FpsProvider>
+                <ThermalProvider>1, 1000</ThermalProvider>
+                <CpuProvider>0, 1000</CpuProvider>
+                <FpsTargetDetector>500, 0, 0, 0, 1, 20000, 1, 40000</FpsTargetDetector>
+                <FpsQualityJudger>0, 500, 120, 0, 120, 0, 0, 500, 1, 5000</FpsQualityJudger>
+                <ThermalQualityJudger>1, 1000, 60000, 10000, 6500, 2000, 2000, 0, 1000</ThermalQualityJudger>
+                <CpuJudger>0, 10000, 80000, 60000</CpuJudger>
+                <CpuManagers>
+                    <CpuManager>perf_set_cpu_cap_for_game_with_thermal_limit_mid, 1, 100, 60, 2, 500, 10000, 10, 20, 2
+                        <WeightsSet>
+                            <Weights>100, 100,   0</Weights>
+                            <!-- high perf(low temp) -->
+                            <Weights>100, 100,   0</Weights>
+                            <!-- mid perf(mid temp) -->
+                            <Weights>100, 100,   0</Weights>
+                            <!-- low perf(high temp) -->
+                        </WeightsSet>
+                    </CpuManager>
+                </CpuManagers>
+            </Config>
+            <Config fpsOptimizer="on" thermal="high" fps="120">
+                <!-- fpsOptimizer="off" -->
+                <StaticSetting>
+                    <MpctlRawResources />
+                    <SysfsNodeRawResources />
+                </StaticSetting>
+                <FpsProvider>0, 500, 500</FpsProvider>
+                <ThermalProvider>1, 1000</ThermalProvider>
+                <CpuProvider>0, 1000</CpuProvider>
+                <FpsTargetDetector>500, 0, 0, 0, 1, 20000, 1, 40000</FpsTargetDetector>
+                <FpsQualityJudger>0, 500, 120, 0, 120, 0, 0, 500, 1, 5000</FpsQualityJudger>
+                <ThermalQualityJudger>1, 1000, 60000, 10000, 6500, 2000, 2000, 0, 1000</ThermalQualityJudger>
+                <CpuJudger>0, 10000, 80000, 60000</CpuJudger>
+                <CpuManagers>
+                    <CpuManager>perf_set_cpu_cap_for_game_with_thermal_limit_mid, 1, 100, 60, 2, 500, 10000, 10, 20, 2
+                        <WeightsSet>
+                            <Weights>100, 100,   0</Weights>
+                            <!-- high perf(low temp) -->
+                            <Weights>100, 100,   0</Weights>
+                            <!-- mid perf(mid temp) -->
+                            <Weights>100, 100,   0</Weights>
+                            <!-- low perf(high temp) -->
+                        </WeightsSet>
+                    </CpuManager>
+                </CpuManagers>
+            </Config>
+        </ConfigSet>
+    </ConfigSets>
+</Feature>

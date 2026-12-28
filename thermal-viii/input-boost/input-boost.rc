@@ -1,0 +1,5 @@
+service vendor.pdx217-input-boost /vendor/bin/hw/pdx217-input-boost-service
+    class hal
+    user system
+    group system
+    interface aidl vendor.pdx217.stamina.IInputBoost/default

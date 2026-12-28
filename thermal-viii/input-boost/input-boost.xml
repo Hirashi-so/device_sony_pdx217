@@ -1,0 +1,7 @@
+<manifest version="1.0" type="device">
+    <hal format="aidl">
+        <name>vendor.pdx217.stamina</name>
+        <version>1</version>
+        <fqname>IInputBoost/default</fqname>
+    </hal>
+</manifest>

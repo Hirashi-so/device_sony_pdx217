@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Copyright 2025 Sony Corporation. Adapted for Xperia PRO-I. -->
+<Feature>
+    <Name>PerfAgent</Name>
+    <SysfsNodeAgent>
+        <Resources>
+            <Resource>proc_stat, /proc/stat, 1, 0</Resource>
+            <Resource>thermistor_main, assign2_therm, 1, 0</Resource>
+        </Resources>
+    </SysfsNodeAgent>
+    <MpctlAgent>
+        <PerfSets>
+            <PerfSet id="cpu_cap_for_game_with_thermal_limit_low" resources="0x40804000, 0x40804200, 0x40804100, 0x42810000">
+                <PerfReq>1996, 2265, 1804, 738</PerfReq>
+                <PerfReq>2342, 2592, 1804, 840</PerfReq>
+                <PerfReq>2419, 2841, 1804, 840</PerfReq>
+            </PerfSet>
+            <PerfSet id="cpu_cap_for_game_with_thermal_limit_mid" resources="0x40804000, 0x40804200, 0x40804100, 0x42810000">
+                <PerfReq>960, 1190, 998, 315</PerfReq>
+                <PerfReq>1555, 1785, 1497, 491</PerfReq>
+                <PerfReq>2419, 2841, 1804, 840</PerfReq>
+            </PerfSet>
+            <PerfSet id="cpu_cap_for_game" resources="0x40804000, 0x40804200, 0x40804100, 0x42810000">
+                <PerfReq>710, 844, 300, 315</PerfReq>
+                <PerfReq>710, 844, 691, 315</PerfReq>
+                <PerfReq>960, 1075, 902, 315</PerfReq>
+                <PerfReq>960, 1190, 998, 315</PerfReq>
+                <PerfReq>1209, 1420, 1209, 315</PerfReq>
+                <PerfReq>1440, 1670, 1401, 443</PerfReq>
+                <PerfReq>1766, 2035, 1708, 540</PerfReq>
+                <PerfReq>1881, 2150, 1804, 608</PerfReq>
+                <PerfReq>2112, 2265, 1804, 738</PerfReq>
+                <PerfReq>2419, 2841, 1804, 840</PerfReq>
+            </PerfSet>
+            <PerfSet id="cpu_cap_for_general" resources="0x40804000, 0x40804200, 0x40804100, 0x42810000">
+                <PerfReq>2419, 2841, 1804, 840</PerfReq>
+                <PerfReq>1881, 2150, 1804, 676</PerfReq>
+            </PerfSet>
+        </PerfSets>
+        <MpctlRawResources>
+            <MpctlRawResource>CpuGoldMaxFreq, 0x40804000</MpctlRawResource>
+            <MpctlRawResource>CpuPrimeMaxFreq, 0x40804200</MpctlRawResource>
+            <MpctlRawResource>GpuMaxFreq, 0x42810000</MpctlRawResource>
+        </MpctlRawResources>
+    </MpctlAgent>
+    <McoAgent>
+        <ConfigPath>/vendor/etc/perfagent/multicoreoptimizer/config.xml</ConfigPath>
+        <ConfigPathForGeneral>/vendor/etc/perfagent/multicoreoptimizer/config_general.xml</ConfigPathForGeneral>
+    </McoAgent>
+</Feature>

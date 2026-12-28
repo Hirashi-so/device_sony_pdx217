@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Copyright 2025 Sony Corporation. Adapted for Xperia PRO-I. -->
+<Feature>
+    <Name>MultiCoreOptimizer</Name>
+    <Timeout>300000</Timeout>
+    <GeneralAppConfigSet />
+    <Apps>
+        </Apps>
+    <IgnoreApps>
+    </IgnoreApps>
+    <Stats>
+        <Num>Duration, Duration.Boost, BoostCount</Num>
+        <Decimal />
+        <Str>PackageName, Timestamp</Str>
+    </Stats>
+    <ConfigSets>
+        <ConfigSet id="general_default">
+            <Config>
+                <StaticSetting>
+                    <MpctlRawResources />
+                    <SysfsNodeRawResources />
+                </StaticSetting>
+                <FpsProvider>0, 1000, 1000</FpsProvider>
+                <ThermalProvider>1, 1000</ThermalProvider>
+                <CpuProvider>1, 1000</CpuProvider>
+                <FpsTargetDetector>1000, 0, 0, 0, 1, 20000, 1, 40000</FpsTargetDetector>
+                <FpsQualityJudger>0, 1000, 0, 0, 0, 0, 0, 1000, 0, 1000</FpsQualityJudger>
+                <!-- define temperature thresholds to always determine high temp in order to always apply low perf conf -->
+                <ThermalQualityJudger>1, 1000, 60000, 60000, 0, 0, 0, 0, 1000</ThermalQualityJudger>
+                <CpuJudger>1, 10000, 80000, 60000</CpuJudger>
+                <CpuManagers>
+                    <CpuManager>perf_set_cpu_cap_for_general, 1, 100, 60, 2, 1000, 10000, 10, 20, 2<!-- performance -->
+                        <WeightsSet>
+                            <Weights>0, 100</Weights>
+                            <!-- high perf(low temp), selected to boost -->
+                            <Weights>100, 0</Weights>
+                            <!-- mid perf(mid temp) -->
+                            <Weights>100, 0</Weights>
+                            <!-- low perf(high temp) -->
+                        </WeightsSet>
+                    </CpuManager>
+                </CpuManagers>
+            </Config>
+        </ConfigSet>
+    </ConfigSets>
+</Feature>

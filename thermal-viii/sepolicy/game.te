@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: Apache-2.0
+type vendor_pdx217_perfagent, domain;
+type vendor_pdx217_perfagent_exec, exec_type, vendor_file_type, file_type;
+type vendor_pdx217_perfagent_service, service_manager_type, hal_service_type;
+hal_attribute(pdx217_perfagent)
+init_daemon_domain(vendor_pdx217_perfagent)
+hal_server_domain(vendor_pdx217_perfagent, hal_pdx217_perfagent)
+binder_use(vendor_pdx217_perfagent)
+hal_attribute_service(hal_pdx217_perfagent, vendor_pdx217_perfagent_service)
+hal_client_domain(platform_app, hal_pdx217_perfagent)
+binder_call(hal_pdx217_perfagent_client, hal_pdx217_perfagent_server)
+binder_call(hal_pdx217_perfagent_server, hal_pdx217_perfagent_client)
+r_dir_file(vendor_pdx217_perfagent, vendor_configs_file)
+
+type vendor_pdx217_superstamina, domain;
+type vendor_pdx217_superstamina_exec, exec_type, vendor_file_type, file_type;
+type vendor_pdx217_superstamina_service, service_manager_type, hal_service_type;
+hal_attribute(pdx217_superstamina)
+init_daemon_domain(vendor_pdx217_superstamina)
+hal_server_domain(vendor_pdx217_superstamina, hal_pdx217_superstamina)
+binder_use(vendor_pdx217_superstamina)
+hal_attribute_service(hal_pdx217_superstamina, vendor_pdx217_superstamina_service)
+hal_client_domain(platform_app, hal_pdx217_superstamina)
+binder_call(hal_pdx217_superstamina_client, hal_pdx217_superstamina_server)
+binder_call(hal_pdx217_superstamina_server, hal_pdx217_superstamina_client)
+r_dir_file(vendor_pdx217_superstamina, vendor_configs_file)
+
+
+vendor_internal_prop(vendor_pdx217_perfagent_prop)
+get_prop(vendor_pdx217_perfagent, vendor_pdx217_perfagent_prop)
+hwbinder_use(vendor_pdx217_perfagent)
+binder_call(vendor_pdx217_perfagent, vendor_hal_perf_default)
+allow vendor_pdx217_perfagent vendor_hal_perf_hwservice:hwservice_manager find;
+r_dir_file(vendor_pdx217_perfagent, sysfs_thermal)
+allow vendor_pdx217_perfagent sysfs:dir search;
+allow vendor_pdx217_perfagent proc_stat:file r_file_perms;
+
+set_prop(vendor_pdx217_superstamina, vendor_hal_superstamina_prop)
+
+hal_client_domain(platform_app_36, hal_pdx217_perfagent)
+hal_client_domain(platform_app_36, hal_pdx217_superstamina)

@@ -1,0 +1,8 @@
+/vendor/bin/hw/vendor\.semc\.hardware\.aidlthermal-service u:object_r:vendor_pdx217_sony_thermal_exec:s0
+
+/vendor/bin/hw/vendor\.somc\.hardware\.perfagent\-service\.somc u:object_r:vendor_pdx217_perfagent_exec:s0
+/vendor/bin/hw/vendor\.somc\.hardware\.aidlsuperstamina\-service u:object_r:vendor_pdx217_superstamina_exec:s0
+
+/vendor/bin/hw/pdx217-input-boost-service u:object_r:vendor_pdx217_input_boost_exec:s0
+
+/vendor/bin/hw/vendor\.semc\.hardware\.charger@1\.1-service u:object_r:vendor_pdx217_charger_exec:s0

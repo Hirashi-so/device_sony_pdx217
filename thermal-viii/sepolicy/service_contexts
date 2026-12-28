@@ -1,0 +1,6 @@
+vendor.semc.hardware.aidlthermal.ISomcThermalEngineWrapper/default u:object_r:vendor_pdx217_sony_thermal_service:s0
+
+vendor.somc.hardware.perfagent.IPerfAgent/default u:object_r:vendor_pdx217_perfagent_service:s0
+vendor.somc.hardware.aidlsuperstamina.ISuperStamina/default u:object_r:vendor_pdx217_superstamina_service:s0
+
+vendor.pdx217.stamina.IInputBoost/default u:object_r:vendor_pdx217_input_boost_service:s0

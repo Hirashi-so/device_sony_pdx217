@@ -85,11 +85,15 @@ cc_library_shared {
     system_ext_specific: true,
     relative_install_path: "pdx217-viii-audio",
     compile_multilib: "64",
-    srcs: ["Pdx217PolicyRoute.cpp"],
+    srcs: ["Pdx217PolicyRoute.cpp", "Pdx217StockPolicyManager.cpp"],
     defaults: ["latest_android_media_audio_common_types_cpp_shared"],
-    cflags: ["-Wall", "-Wextra", "-Werror", "-fvisibility=hidden"],
+    cflags: ["-Wall", "-Werror", "-fvisibility=hidden"],
     shared_libs: [
         "Pdx217ViiiAudioClient",
+        "android.media.audio-aconfig-cc",
+        "android.media.audiopolicy-aconfig-cc",
+        "com.android.media.audio-aconfig-cc",
+        "com.android.media.audioserver-aconfig-cc",
         "libaudiopolicymanagerdefault",
         "libaudiopolicycomponents",
         "libaudiopolicy",
@@ -117,3 +121,5 @@ cc_library_shared {
         "libmediametrics_headers",
     ],
 }
+
+

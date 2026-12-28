@@ -23,6 +23,10 @@
 #
 
 # Inherit from sony sm8350-common
+# Select the VIII framework PCM profile without changing the PRO-I DSP policy.
+PRODUCT_COPY_FILES += device/sony/pdx217/dvs/policy/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
+    device/sony/pdx217/dvs/policy/audio_policy_configuration_a2dp_offload_disabled.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration_a2dp_offload_disabled.xml
+
 $(call inherit-product, device/sony/sm8350-common/common.mk)
 
 # Boot animation

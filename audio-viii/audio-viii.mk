@@ -86,3 +86,4 @@ PRODUCT_COPY_FILES += device/sony/pdx217/audio-viii/policy/audio-effects-pdx217.
 PRODUCT_PACKAGES += Pdx217ViiiFx_libdlbvolaidl
 
 PRODUCT_PACKAGES += Pdx217ViiiPolicyRoute
+

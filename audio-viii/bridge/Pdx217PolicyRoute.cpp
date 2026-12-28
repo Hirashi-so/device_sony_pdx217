@@ -1,7 +1,7 @@
 // Copyright (C) 2009 The Android Open Source Project
 // SPDX-License-Identifier: Apache-2.0
 #define LOG_TAG "Pdx217DapPolicy"
-#include <AudioPolicyManager.h>
+#include "Pdx217StockPolicyManager.h"
 #include <AudioPolicyConfig.h>
 #include <cstddef>
 #include <cstdint>
@@ -180,24 +180,24 @@ private:
 };
 
 // Use the existing policy track lifecycle instead of guessing activity from PCM.
-class Pdx217AudioPolicyManager final : public AudioPolicyManager {
+class Pdx217AudioPolicyManager final : public Pdx217StockPolicyManager {
 public:
-    using AudioPolicyManager::AudioPolicyManager;
+    using Pdx217StockPolicyManager::Pdx217StockPolicyManager;
 
     status_t startOutput(audio_port_handle_t portId, float* volume, bool* muted) override {
-        const auto status = AudioPolicyManager::startOutput(portId, volume, muted);
+        const auto status = Pdx217StockPolicyManager::startOutput(portId, volume, muted);
         publishActivity();
         return status;
     }
 
     status_t stopOutput(audio_port_handle_t portId) override {
-        const auto status = AudioPolicyManager::stopOutput(portId);
+        const auto status = Pdx217StockPolicyManager::stopOutput(portId);
         publishActivity();
         return status;
     }
 
     bool releaseOutput(audio_port_handle_t portId) override {
-        const auto result = AudioPolicyManager::releaseOutput(portId);
+        const auto result = Pdx217StockPolicyManager::releaseOutput(portId);
         publishActivity();
         return result;
     }

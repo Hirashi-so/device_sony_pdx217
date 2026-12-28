@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 #define LOG_TAG "Pdx217AudioCompat"
 #include "Pdx217AudioCompat.h"
+#include "Pdx217DolbyState.h"
 #include <media/audiohal/StreamHalInterface.h>
 #include <utils/Log.h>
 #include <algorithm>
@@ -22,6 +23,7 @@ struct Attached {
 struct State {
     std::mutex lock;
     bool dap = false;
+    Pdx217DolbyState dolby;
     bool dnnr = false;
     bool wind = false;
     std::vector<Attached> effects;
@@ -108,7 +110,8 @@ bool windKey(std::string_view key) {
     return key == "wind_nr_enabled" || key == "somc-wnr-setting";
 }
 bool queryKey(std::string_view key) {
-    return key == "dolby_enable" || key == "wind_nr_supported" || windKey(key);
+    return Pdx217DolbyState::queryKey(key) || key == "pdx217_dap_available" ||
+            key == "wind_nr_supported" || windKey(key);
 }
 
 class Input final : public StreamInHalInterface {
@@ -217,8 +220,11 @@ public:
             for (const auto& part : requested) {
                 auto key = keyOf(part);
                 if (!queryKey(key)) append(normal, part);
-                else if (key == "dolby_enable") {
-                    if (s.dap) append(local, "dolby_enable=1");
+                else if (key == "pdx217_dap_available") {
+                    append(local, s.dap ? "pdx217_dap_available=1"
+                                        : "pdx217_dap_available=0");
+                } else if (Pdx217DolbyState::queryKey(key)) {
+                    append(local, s.dolby.query(key, s.dap));
                 } else if (key == "wind_nr_supported") {
                     append(local, s.dnnr ? "wind_nr_supported=1" : "wind_nr_supported=0");
                 } else if (s.dnnr) {
@@ -256,6 +262,24 @@ public:
             bool next = value == "1";
             if (wind && *wind != next) return BAD_VALUE;
             wind = next;
+        }
+        // Sony state is metadata; retain the existing hardware parameter forwarding.
+        {
+            auto& s = state();
+            std::lock_guard guard(s.lock);
+            bool changed = false;
+            for (const auto& part : split(normal)) {
+                const auto pos = part.find('=');
+                if (pos != std::string::npos) {
+                    const std::string_view pair(part);
+                    changed |= s.dolby.update(pair.substr(0, pos), pair.substr(pos + 1));
+                }
+            }
+            if (changed) {
+                ALOGV("Pdx217DolbyState ds=%d gameEq=%d spatial=%d priority=%d profile=%d",
+                      s.dolby.dsEnabled, s.dolby.gameEq, s.dolby.spatialContents,
+                      s.dolby.prioritized(), s.dolby.profile);
+            }
         }
         if (!wind) return mBase->setParameters(kvPairs);
         if (!normal.empty()) {

@@ -1,0 +1,6 @@
+# Keep speaker model data limited to its consumer and boot-time preparation.
+type vendor_pdx217_360ra_data_file, file_type, data_file_type;
+allow vendor_init vendor_pdx217_360ra_data_file:dir create_dir_perms;
+allow vendor_init vendor_pdx217_360ra_data_file:file create_file_perms;
+r_dir_file(pdx217_viii_effect, vendor_pdx217_360ra_data_file)
+r_dir_file(pdx217_viii_effect, vendor_configs_file)

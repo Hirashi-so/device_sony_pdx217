@@ -1,0 +1,13 @@
+# Restore the Sony speaker configuration before audio services start.
+on post-fs-data
+    mkdir /data/vendor/360ra 0770 audioserver audio
+    copy /vendor/etc/speaker.hki /data/vendor/360ra/speaker.hki
+    copy /vendor/etc/speaker.hki.config /data/vendor/360ra/speaker.hki.config
+    copy /vendor/etc/alc.speaker.bin /data/vendor/360ra/alc.speaker.bin
+    chmod 0770 /data/vendor/360ra/speaker.hki
+    chmod 0770 /data/vendor/360ra/speaker.hki.config
+    chmod 0770 /data/vendor/360ra/alc.speaker.bin
+    chown audioserver audio /data/vendor/360ra/speaker.hki
+    chown audioserver audio /data/vendor/360ra/speaker.hki.config
+    chown audioserver audio /data/vendor/360ra/alc.speaker.bin
+    restorecon_recursive /data/vendor/360ra

@@ -61,20 +61,25 @@ public:
         {
             std::lock_guard lock(mMutex);
             purgeLocked();
-            mEntries.push_back({effect, io, bypassLocked(io), 0, -1, true});
+            mEntries.push_back({effect, io, bypassLocked(io), 0, -1, flagsLocked(io), -1, true});
         }
         mCondition.notify_one();
         ALOGI("DAP registered io=%d", io);
     }
 
-    void update(const int32_t* outputs, const int8_t* bypass, size_t count,
+    void update(const int32_t* outputs, const int8_t* bypass, const uint32_t* trackFlags,
+                size_t count,
                 int32_t source, int32_t destination) {
         {
             std::lock_guard lock(mMutex);
             purgeLocked();
             mOutputBypass.clear();
+            mOutputFlags.clear();
             for (size_t i = 0; i < count; ++i) {
-                if (outputs[i] > 0) mOutputBypass[outputs[i]] = bypass[i];
+                if (outputs[i] > 0) {
+                    mOutputBypass[outputs[i]] = bypass[i];
+                    mOutputFlags[outputs[i]] = trackFlags[i];
+                }
             }
             for (auto& entry : mEntries) {
                 bool routeChanged = false;
@@ -84,9 +89,14 @@ public:
                     routeChanged = true;
                 }
                 const int next = bypassLocked(entry.io);
+                const uint32_t flags = flagsLocked(entry.io);
                 if (routeChanged || entry.appliedIo != entry.io ||
-                        (next >= 0 && (entry.bypass != next || entry.appliedBypass != next))) entry.pending = true;
+                        entry.trackFlags != flags || entry.appliedFlags != flags ||
+                        (next >= 0 && (entry.bypass != next || entry.appliedBypass != next))) {
+                    entry.pending = true;
+                }
                 entry.bypass = next;
+                entry.trackFlags = flags;
             }
         }
         mCondition.notify_one();
@@ -99,12 +109,19 @@ private:
         int bypass;
         int32_t appliedIo;
         int appliedBypass;
+        uint32_t trackFlags;
+        int64_t appliedFlags;
         bool pending;
     };
 
     int bypassLocked(int32_t io) const {
         const auto it = mOutputBypass.find(io);
         return it == mOutputBypass.end() ? -1 : it->second;
+    }
+
+    uint32_t flagsLocked(int32_t io) const {
+        const auto it = mOutputFlags.find(io);
+        return it == mOutputFlags.end() ? 0 : it->second;
     }
 
     void purgeLocked() {
@@ -119,6 +136,8 @@ private:
             int32_t appliedIo = 0;
             int appliedBypass = -1;
             int bypass = -1;
+            uint32_t trackFlags = 0;
+            int64_t appliedFlags = -1;
             {
                 std::unique_lock lock(mMutex);
                 mCondition.wait(lock, [this] {
@@ -135,6 +154,8 @@ private:
                 bypass = next->bypass;
                 appliedIo = next->appliedIo;
                 appliedBypass = next->appliedBypass;
+                trackFlags = next->trackFlags;
+                appliedFlags = next->appliedFlags;
                 next->pending = false;
             }
             if (!effect) continue;
@@ -148,7 +169,17 @@ private:
             if (appliedIo != io) {
                 const auto status = setNativeParam(effect, 20, io);
                 ALOGI("Dolby parameter 20 io=%d status=%d", io, status);
-                if (status == OK) appliedIo = io;
+                if (status == OK) {
+                    appliedIo = io;
+                    appliedFlags = -1;
+                }
+            }
+            // Relay audio attribute flags, not audio output flags, to the donor DAP context.
+            if (appliedIo == io && appliedFlags != trackFlags) {
+                const auto status = setNativeParam(effect, 21, static_cast<int32_t>(trackFlags));
+                ALOGV("Dolby parameter 21 io=%d flags=%#x status=%d", io,
+                        static_cast<unsigned>(trackFlags), status);
+                if (status == OK) appliedFlags = trackFlags;
             }
             if (appliedIo == io && bypass == 0 && appliedBypass != 0) {
                 const auto status = setNativeParam(effect, 18, 0);
@@ -161,6 +192,7 @@ private:
                     if (entry.effect.lock() == effect) {
                         entry.appliedIo = appliedIo;
                         entry.appliedBypass = appliedBypass;
+                        entry.appliedFlags = appliedFlags;
                         break;
                     }
                 }
@@ -169,6 +201,7 @@ private:
     }
 
     std::map<int32_t, int> mOutputBypass;
+    std::map<int32_t, uint32_t> mOutputFlags;
     std::mutex mMutex;
     std::condition_variable mCondition;
     std::vector<Entry> mEntries;
@@ -241,7 +274,8 @@ void* createPdx217RoutingEffectsFactory(std::shared_ptr<IFactory> factory) {
 } // namespace android
 
 extern "C" __attribute__((visibility("default")))
-void pdx217UpdateDapActivity(const int32_t* outputs, const int8_t* bypass, size_t count,
+void pdx217UpdateDapActivity(const int32_t* outputs, const int8_t* bypass,
+                              const uint32_t* trackFlags, size_t count,
                               int32_t source, int32_t destination) {
-    android::dispatcher().update(outputs, bypass, count, source, destination);
+    android::dispatcher().update(outputs, bypass, trackFlags, count, source, destination);
 }

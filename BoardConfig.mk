@@ -43,11 +43,12 @@ TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 # inherit from the proprietary version
 -include vendor/sony/pdx217/BoardConfigVendor.mk
 
+BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 
 BOARD_VENDOR_SEPOLICY_DIRS += device/sony/pdx217/camera/compat/sepolicy
 
 # Device-scoped DVS integration
-PDX217_DVS_HEADER_DIR := $(DEVICE_PATH)/dvs/hal
+
 BOARD_VENDOR_SEPOLICY_DIRS += device/sony/pdx217/dvs/sepolicy
 
 include device/sony/pdx217/audio-viii/BoardConfigAudio.mk
@@ -55,3 +56,7 @@ include device/sony/pdx217/audio-viii/BoardConfigAudio.mk
 include device/sony/pdx217/display-v/board.mk
 
 include device/sony/pdx217/thermal-viii/board.mk
+
+# Select the device primary HAL instead of the common legacy ALSA module.
+PDX217_PRIVATE_AUDIO_HAL := true
+BOARD_USES_ALSA_AUDIO := false

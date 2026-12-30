@@ -1,0 +1,1 @@
+../../../../../hardware/qcom-caf/sm8350/audio/hal/platform_api.h

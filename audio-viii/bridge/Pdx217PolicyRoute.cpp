@@ -12,7 +12,7 @@
 #include <utils/Log.h>
 
 extern "C" void pdx217UpdateDapActivity(const int32_t* outputs, const int8_t* bypass,
-                                        size_t count, int32_t source, int32_t destination);
+                                        const uint32_t* trackFlags, size_t count, int32_t source, int32_t destination);
 
 namespace android {
 namespace {
@@ -205,24 +205,31 @@ public:
     void publishActivity(int32_t source = 0, int32_t destination = 0) const {
         std::vector<int32_t> handles;
         std::vector<int8_t> bypass;
+        std::vector<uint32_t> trackFlags;
         const auto& outputs = getOutputs();
         for (size_t i = 0; i < outputs.size(); ++i) {
             const auto output = outputs.valueAt(i);
             if (!output || output->mIoHandle <= 0) continue;
             bool media = false;
             bool nonMedia = false;
+            uint32_t mediaFlags = 0;
             for (const auto& client : output->getActiveClients()) {
                 if (!client) continue;
                 const auto stream = client->stream();
-                if (stream == AUDIO_STREAM_MUSIC) media = true;
-                else if (stream >= AUDIO_STREAM_VOICE_CALL && stream < AUDIO_STREAM_CNT) {
+                if (stream == AUDIO_STREAM_MUSIC) {
+                    media = true;
+                    mediaFlags |= static_cast<uint32_t>(client->attributes().flags);
+                } else if (stream >= AUDIO_STREAM_VOICE_CALL && stream < AUDIO_STREAM_CNT) {
                     nonMedia = true;
                 }
             }
             handles.push_back(output->mIoHandle);
             bypass.push_back(media ? 0 : (nonMedia ? 1 : -1));
+            trackFlags.push_back(mediaFlags);
         }
-        pdx217UpdateDapActivity(handles.data(), bypass.data(), handles.size(), source, destination);
+        pdx217UpdateDapActivity(handles.data(), bypass.data(), trackFlags.data(),
+                handles.size(), source, destination);
+        pdx217PublishDvsState();
     }
 };
 

@@ -1,0 +1,1 @@
+../../../../../../hardware/qcom-caf/sm8350/audio/hal/msm8974/hw_info.c

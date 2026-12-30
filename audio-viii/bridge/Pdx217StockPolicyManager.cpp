@@ -31,6 +31,7 @@
 #endif
 
 #include <algorithm>
+#include <cmath>
 #include <inttypes.h>
 #include <map>
 #include <math.h>
@@ -1905,52 +1906,11 @@ audio_io_handle_t Pdx217StockPolicyManager::getOutputForDevices(
 
     audio_stream_type_t stream = mEngine->getStreamTypeForAttributes(*attr);
 
-    // Reserve an effect-capable PCM request without overriding the stock output selector.
     const bool pdx217LocalSink = devices.size() == 1 &&
             (devices.onlyContainsDevicesWithType(AUDIO_DEVICE_OUT_SPEAKER) ||
              devices.onlyContainsDevicesWithType(AUDIO_DEVICE_OUT_SPEAKER_SAFE) ||
              devices.onlyContainsDevicesWithType(AUDIO_DEVICE_OUT_WIRED_HEADSET) ||
              devices.onlyContainsDevicesWithType(AUDIO_DEVICE_OUT_WIRED_HEADPHONE));
-    constexpr unsigned pdx217FastRaw = AUDIO_OUTPUT_FLAG_FAST | AUDIO_OUTPUT_FLAG_RAW;
-    constexpr unsigned pdx217OrdinaryFlags = pdx217FastRaw | AUDIO_OUTPUT_FLAG_DEEP_BUFFER;
-    if (pdx217LocalSink && stream == AUDIO_STREAM_MUSIC &&
-            (attr->usage == AUDIO_USAGE_MEDIA || attr->usage == AUDIO_USAGE_GAME) &&
-            mEngine->getPhoneState() == AUDIO_MODE_NORMAL &&
-            prefMixerConfigInfo == nullptr && !forceMutingHaptic &&
-            (attr->flags & AUDIO_FLAG_HW_AV_SYNC) == 0 &&
-            !config->offload_info.content_id && !config->offload_info.sync_id &&
-            audio_is_linear_pcm(config->format) &&
-            (config->sample_rate == 0 || config->sample_rate == 44100 ||
-             config->sample_rate == 48000) &&
-            (channelMask == AUDIO_CHANNEL_OUT_MONO || channelMask == AUDIO_CHANNEL_OUT_STEREO) &&
-            (static_cast<unsigned>(*flags) & pdx217FastRaw) != 0 &&
-            (static_cast<unsigned>(*flags) & ~pdx217OrdinaryFlags) == 0 &&
-            mConfig->useDeepBufferForMedia()) {
-        bool hasDeepBuffer = false;
-        for (const auto io : getOutputsForDevices(devices, mOutputs)) {
-            const auto desc = mOutputs.valueFor(io);
-            if (desc != nullptr && !desc->isDuplicated() && !desc->isBitPerfect() &&
-                    (desc->mFlags & AUDIO_OUTPUT_FLAG_DEEP_BUFFER) != 0 &&
-                    audio_is_linear_pcm(desc->getFormat()) &&
-                    desc->getChannelMask() == AUDIO_CHANNEL_OUT_STEREO &&
-                    (desc->getSamplingRate() == 44100 || desc->getSamplingRate() == 48000)) {
-                hasDeepBuffer = true;
-                break;
-            }
-        }
-        if (hasDeepBuffer) {
-            // Keep capability negotiation independent of the user's enable toggle.
-            const String8 key("pdx217_dap_available");
-            const AudioParameter reply(mpClientInterface->getParameters(AUDIO_IO_HANDLE_NONE, key));
-            int dapAvailable = 0;
-            if (reply.getInt(key, dapAvailable) == OK && dapAvailable == 1) {
-                ALOGV("Pdx217ViiiEffectRoute session=%d usage=%d requested=%#x",
-                        static_cast<int>(session), static_cast<int>(attr->usage),
-                        static_cast<unsigned>(*flags));
-                *flags = static_cast<audio_output_flags_t>(*flags & ~pdx217FastRaw);
-            }
-        }
-    }
 
     // only allow deep buffering for music stream type
     if (stream != AUDIO_STREAM_MUSIC) {
@@ -2100,10 +2060,99 @@ audio_io_handle_t Pdx217StockPolicyManager::getOutputForDevices(
                     ++it;
                 }
             }
+            // Select a processed low-latency profile only when the motor endpoint can use it.
+            constexpr unsigned dvsFast = AUDIO_OUTPUT_FLAG_FAST;
+            constexpr unsigned dvsRaw = AUDIO_OUTPUT_FLAG_RAW;
+            constexpr unsigned dvsPrimary = AUDIO_OUTPUT_FLAG_PRIMARY;
+            const unsigned dvsRequested = static_cast<unsigned>(*flags);
+            if (pdx217LocalSink && stream == AUDIO_STREAM_MUSIC &&
+                    (attr->usage == AUDIO_USAGE_GAME || attr->usage == AUDIO_USAGE_MEDIA) &&
+                    mEngine->getPhoneState() == AUDIO_MODE_NORMAL &&
+                    prefMixerConfigInfo == nullptr && !forceMutingHaptic &&
+                    (attr->flags & AUDIO_FLAG_HW_AV_SYNC) == 0 &&
+                    !config->offload_info.content_id && !config->offload_info.sync_id &&
+                    audio_is_linear_pcm(config->format) &&
+                    (config->sample_rate == 0 || config->sample_rate == 48000) &&
+                    (channelMask == AUDIO_CHANNEL_OUT_MONO || channelMask == AUDIO_CHANNEL_OUT_STEREO) &&
+                    (dvsRequested == dvsFast || dvsRequested == (dvsFast | dvsRaw))) {
+                std::set<audio_io_handle_t> dvsOutputs;
+                for (const auto io : outputs) {
+                    const auto desc = mOutputs.valueFor(io);
+                    if (desc == nullptr || desc->isDuplicated() || desc->isBitPerfect()) continue;
+                    const unsigned f = static_cast<unsigned>(desc->mFlags);
+                    if ((f & dvsFast) != 0 && (f & ~(dvsFast | dvsPrimary)) == 0 &&
+                            desc->getFormat() == AUDIO_FORMAT_PCM_16_BIT &&
+                            desc->getSamplingRate() == 48000 &&
+                            desc->getChannelMask() == AUDIO_CHANNEL_OUT_STEREO) {
+                        dvsOutputs.insert(io);
+                    }
+                }
+                if (!dvsOutputs.empty()) {
+                    const String8 key("pdx217.dvs.low_latency");
+                    const AudioParameter reply(
+                            mpClientInterface->getParameters(AUDIO_IO_HANDLE_NONE, key));
+                    int enabled = 0;
+                    if (reply.getInt(key, enabled) == OK && enabled == 1) {
+                        // Reserve a switchable profile independently of the DVS power state.
+                        // Keep normal output selection and never promote the request to deep buffer.
+                        *flags = static_cast<audio_output_flags_t>(dvsRequested & ~dvsRaw);
+                        outputs.swap(dvsOutputs);
+                        ALOGI("Pdx217DvsFastProfile session=%d usage=%d requested=%#x policy=%#x",
+                                static_cast<int>(session), static_cast<int>(attr->usage),
+                                dvsRequested, static_cast<unsigned>(*flags));
+                    }
+                }
+            }
             output = selectOutput(
                     outputs, *flags, config->format, channelMask, config->sample_rate, session);
         }
     }
+    // Follow the chosen PCM mixer instead of forcing a different HAL profile.
+    constexpr unsigned pdx217LowLatency = AUDIO_OUTPUT_FLAG_FAST | AUDIO_OUTPUT_FLAG_RAW;
+    constexpr unsigned pdx217MixerFlags = pdx217LowLatency | AUDIO_OUTPUT_FLAG_PRIMARY;
+    const bool pdx217EffectLocalSink = devices.size() == 1 &&
+            (devices.onlyContainsDevicesWithType(AUDIO_DEVICE_OUT_SPEAKER) ||
+             devices.onlyContainsDevicesWithType(AUDIO_DEVICE_OUT_SPEAKER_SAFE) ||
+             devices.onlyContainsDevicesWithType(AUDIO_DEVICE_OUT_WIRED_HEADSET) ||
+             devices.onlyContainsDevicesWithType(AUDIO_DEVICE_OUT_WIRED_HEADPHONE));
+    if (output > 0 && output != mMusicEffectOutput && mMusicEffectOutput > 0 &&
+            pdx217EffectLocalSink && stream == AUDIO_STREAM_MUSIC &&
+            (attr->usage == AUDIO_USAGE_MEDIA || attr->usage == AUDIO_USAGE_GAME) &&
+            mEngine->getPhoneState() == AUDIO_MODE_NORMAL &&
+            prefMixerConfigInfo == nullptr && !forceMutingHaptic &&
+            (attr->flags & AUDIO_FLAG_HW_AV_SYNC) == 0 &&
+            !config->offload_info.content_id && !config->offload_info.sync_id &&
+            audio_is_linear_pcm(config->format) &&
+            (config->sample_rate == 0 || config->sample_rate == 44100 ||
+             config->sample_rate == 48000) &&
+            (channelMask == AUDIO_CHANNEL_OUT_MONO || channelMask == AUDIO_CHANNEL_OUT_STEREO) &&
+            (static_cast<unsigned>(*flags) & ~pdx217MixerFlags) == 0 &&
+            mOutputs.indexOfKey(output) >= 0 &&
+            mOutputs.indexOfKey(mMusicEffectOutput) >= 0) {
+        const auto dst = mOutputs.valueFor(output);
+        const auto src = mOutputs.valueFor(mMusicEffectOutput);
+        if (dst != nullptr && src != nullptr && !dst->isDuplicated() && !dst->isBitPerfect() &&
+                (dst->mFlags & pdx217LowLatency) != 0 &&
+                (static_cast<unsigned>(dst->mFlags) & ~pdx217MixerFlags) == 0 &&
+                audio_is_linear_pcm(dst->getFormat()) &&
+                dst->getChannelMask() == AUDIO_CHANNEL_OUT_STEREO &&
+                (dst->getSamplingRate() == 44100 || dst->getSamplingRate() == 48000) &&
+                !src->isActive(toVolumeSource(AUDIO_STREAM_MUSIC))) {
+            const String8 key("pdx217_dap_available");
+            const AudioParameter reply(mpClientInterface->getParameters(AUDIO_IO_HANDLE_NONE, key));
+            int available = 0;
+            if (reply.getInt(key, available) == OK && available == 1) {
+                // Let AudioFlinger negotiate track flags against the installed effect chain.
+                mEffects.moveEffects(AUDIO_SESSION_OUTPUT_MIX, mMusicEffectOutput, output,
+                        mpClientInterface);
+                mMusicEffectOutput = output;
+                ALOGV("Pdx217DapSelectedMixer session=%d io=%d flags=%#x",
+                        static_cast<int>(session), static_cast<int>(output),
+                        static_cast<unsigned>(*flags));
+            }
+        }
+    }
+
     ALOGW_IF((output == 0), "getOutputForDevices() could not find output for stream %d, "
             "sampling rate %d, format %#x, channels %#x, flags %#x",
             stream, config->sample_rate, config->format, channelMask, *flags);
@@ -4313,6 +4362,11 @@ audio_io_handle_t Pdx217StockPolicyManager::selectOutputForMusicEffects()
 
     audio_io_handle_t output = AUDIO_IO_HANDLE_NONE;
     bool activeOnly = true;
+    const bool pdx217EffectLocalSink = devices.size() == 1 &&
+            (devices.onlyContainsDevicesWithType(AUDIO_DEVICE_OUT_SPEAKER) ||
+             devices.onlyContainsDevicesWithType(AUDIO_DEVICE_OUT_SPEAKER_SAFE) ||
+             devices.onlyContainsDevicesWithType(AUDIO_DEVICE_OUT_WIRED_HEADSET) ||
+             devices.onlyContainsDevicesWithType(AUDIO_DEVICE_OUT_WIRED_HEADPHONE));
 
     while (output == AUDIO_IO_HANDLE_NONE) {
         audio_io_handle_t outputOffloaded = AUDIO_IO_HANDLE_NONE;
@@ -4320,6 +4374,7 @@ audio_io_handle_t Pdx217StockPolicyManager::selectOutputForMusicEffects()
         audio_io_handle_t outputDirect = AUDIO_IO_HANDLE_NONE;
         audio_io_handle_t outputDeepBuffer = AUDIO_IO_HANDLE_NONE;
         audio_io_handle_t outputPrimary = AUDIO_IO_HANDLE_NONE;
+        audio_io_handle_t outputLowLatency = AUDIO_IO_HANDLE_NONE;
 
         for (audio_io_handle_t outputLoop : outputs) {
             sp<SwAudioOutputDescriptor> desc = mOutputs.valueFor(outputLoop);
@@ -4345,6 +4400,17 @@ audio_io_handle_t Pdx217StockPolicyManager::selectOutputForMusicEffects()
             if ((desc->mFlags & AUDIO_OUTPUT_FLAG_PRIMARY) != 0) {
                 outputPrimary = outputLoop;
             }
+            constexpr unsigned lowLatency = AUDIO_OUTPUT_FLAG_FAST | AUDIO_OUTPUT_FLAG_RAW;
+            constexpr unsigned mixerFlags = lowLatency | AUDIO_OUTPUT_FLAG_PRIMARY;
+            if (activeOnly && !desc->isDuplicated() && !desc->isBitPerfect() &&
+                    (desc->mFlags & lowLatency) != 0 &&
+                    (static_cast<unsigned>(desc->mFlags) & ~mixerFlags) == 0 &&
+                    audio_is_linear_pcm(desc->getFormat()) &&
+                    desc->getChannelMask() == AUDIO_CHANNEL_OUT_STEREO &&
+                    (desc->getSamplingRate() == 44100 || desc->getSamplingRate() == 48000) &&
+                    (outputLowLatency == AUDIO_IO_HANDLE_NONE || outputLoop == mMusicEffectOutput)) {
+                outputLowLatency = outputLoop;
+            }
         }
         if (outputOffloaded != AUDIO_IO_HANDLE_NONE) {
             output = outputOffloaded;
@@ -4356,6 +4422,9 @@ audio_io_handle_t Pdx217StockPolicyManager::selectOutputForMusicEffects()
             output = outputDeepBuffer;
         } else if (outputPrimary != AUDIO_IO_HANDLE_NONE) {
             output = outputPrimary;
+        } else if (activeOnly && pdx217EffectLocalSink &&
+                outputLowLatency != AUDIO_IO_HANDLE_NONE) {
+            output = outputLowLatency;
         } else if (!activeOnly) {
             output = *outputs.begin();
         }
@@ -9324,6 +9393,66 @@ int Pdx217StockPolicyManager::rescaleVolumeIndex(int srcIndex,
     return (int)(minDst + ((srcIndex - minSrc) * (maxDst - minDst)) / (maxSrc - minSrc));
 }
 
+// Keep the vibrator bound to the same policy output and gain as the active media.
+void Pdx217StockPolicyManager::pdx217PublishDvsState() const {
+    audio_io_handle_t io = AUDIO_IO_HANDLE_NONE;
+    int route = 0;
+    float gain = 0.f;
+    bool found = false;
+    if (mEngine->getPhoneState() == AUDIO_MODE_NORMAL) {
+        for (size_t i = 0; i < mOutputs.size(); ++i) {
+            const auto output = mOutputs.valueAt(i);
+            if (!output || output->mIoHandle <= 0 || output->isDuplicated()) continue;
+            bool media = false;
+            float outputGain = 1.f;
+            for (const auto& client : output->getActiveClients()) {
+                if (!client || client->stream() != AUDIO_STREAM_MUSIC) continue;
+                const auto usage = client->attributes().usage;
+                if (usage != AUDIO_USAGE_MEDIA && usage != AUDIO_USAGE_GAME &&
+                        usage != AUDIO_USAGE_UNKNOWN) continue;
+                media = true;
+                const auto source = client->volumeSource();
+                const float amplitude = output->getVolumeAmpl(source);
+                const bool muted = output->isMutedByGroup(source) || output->isMutedInternally(source);
+                const float current = muted || !std::isfinite(amplitude) ? 0.f :
+                        std::max(0.f, std::min(amplitude, 1.f));
+                outputGain = std::min(outputGain, current);
+            }
+            if (!media) continue;
+            // A single physical A2H input must not be shared by unrelated media outputs.
+            if (found) {
+                io = AUDIO_IO_HANDLE_NONE;
+                route = 0;
+                gain = 0.f;
+                break;
+            }
+            found = true;
+            if (output->isBitPerfect()) continue;
+            const auto devices = output->devices().types();
+            if (devices.size() != 1) continue;
+            const auto device = *devices.begin();
+            if (device == AUDIO_DEVICE_OUT_SPEAKER || device == AUDIO_DEVICE_OUT_SPEAKER_SAFE) {
+                route = 1;
+            } else if (device == AUDIO_DEVICE_OUT_WIRED_HEADSET ||
+                    device == AUDIO_DEVICE_OUT_WIRED_HEADPHONE || device == AUDIO_DEVICE_OUT_LINE) {
+                route = 2;
+            } else if (audio_is_a2dp_out_device(device)) {
+                route = 3;
+            }
+            if (route != 0) {
+                io = output->mIoHandle;
+                gain = outputGain;
+            }
+        }
+    }
+    AudioParameter params;
+    params.addInt(String8("pdx217.dvs.policy_io"), static_cast<int>(io));
+    params.addInt(String8("pdx217.dvs.gain_route"), route);
+    params.addFloat(String8("somc.media_vibration_audio_volume"), gain);
+    // Like the IV policy, send the applied volume through the device-level parameter path.
+    mpClientInterface->setParameters(AUDIO_IO_HANDLE_NONE, params.toString(), 0);
+}
+
 status_t Pdx217StockPolicyManager::checkAndSetVolume(IVolumeCurves &curves,
                                                VolumeSource volumeSource,
                                                int index,
@@ -9388,6 +9517,7 @@ status_t Pdx217StockPolicyManager::checkAndSetVolume(IVolumeCurves &curves,
     }
     outputDesc->setVolume(volumeDb, muted, volumeSource, curves.getStreamTypes(),
             deviceTypes, delayMs, force, isVoiceVolSrc);
+    if (outputDesc->isActive(volumeSource)) pdx217PublishDvsState();
 
 
     if ((isVoiceVolSrc || isBtScoVolSrc)) {
@@ -9521,6 +9651,7 @@ void Pdx217StockPolicyManager::setVolumeSourceMutedInternally(VolumeSource volum
                               delayMs);
         }
     }
+    if (outputDesc->isActive(volumeSource)) pdx217PublishDvsState();
 }
 
 bool Pdx217StockPolicyManager::isValidAttributes(const audio_attributes_t *paa)

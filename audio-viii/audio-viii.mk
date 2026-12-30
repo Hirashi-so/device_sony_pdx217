@@ -87,3 +87,10 @@ PRODUCT_PACKAGES += Pdx217ViiiFx_libdlbvolaidl
 
 PRODUCT_PACKAGES += Pdx217ViiiPolicyRoute
 
+# PRO-I physical speaker parameters for the VIII Sony audio engine.
+PRODUCT_COPY_FILES += \
+    vendor/sony/pdx217/audio-viii/tuning/pdx217/speaker/XTC_speaker_coef.hki:$(TARGET_COPY_OUT_VENDOR)/etc/XTC_speaker_coef.hki \
+    vendor/sony/pdx217/audio-viii/tuning/pdx217/speaker/alc.speaker.bin:$(TARGET_COPY_OUT_VENDOR)/etc/alc.speaker.bin \
+    vendor/sony/pdx217/audio-viii/tuning/pdx217/speaker/speaker.hki:$(TARGET_COPY_OUT_VENDOR)/etc/speaker.hki \
+    vendor/sony/pdx217/audio-viii/tuning/pdx217/speaker/speaker.hki.config:$(TARGET_COPY_OUT_VENDOR)/etc/speaker.hki.config \
+    device/sony/pdx217/audio-viii/speaker-tuning.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/pdx217-speaker-tuning.rc

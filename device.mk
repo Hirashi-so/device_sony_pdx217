@@ -27,6 +27,10 @@
 PRODUCT_COPY_FILES += device/sony/pdx217/dvs/policy/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
     device/sony/pdx217/dvs/policy/audio_policy_configuration_a2dp_offload_disabled.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration_a2dp_offload_disabled.xml
 
+# Select the device-local A2H mixer routes before the common defaults.
+PRODUCT_COPY_FILES += device/sony/pdx217/dvs/policy/mixer_paths.xml:$(TARGET_COPY_OUT_ODM)/etc/mixer_paths.xml \
+    device/sony/pdx217/dvs/policy/mixer_paths.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_lahaina/mixer_paths.xml
+
 $(call inherit-product, device/sony/sm8350-common/common.mk)
 
 # Boot animation

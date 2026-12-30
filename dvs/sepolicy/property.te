@@ -1,1 +1,2 @@
 vendor_internal_prop(vendor_pdx217_dvs_delay_prop)
+vendor_internal_prop(vendor_pdx217_dvs_low_latency_prop)

@@ -545,6 +545,8 @@ public:
         status_t initialize();
 
 protected:
+        void pdx217PublishDvsState() const;
+
         const AudioPolicyConfig& getConfig() const { return *(mConfig.get()); }
 
         // From AudioPolicyManagerObserver
